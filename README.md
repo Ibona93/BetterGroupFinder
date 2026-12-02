@@ -229,7 +229,7 @@ For Lua errors, please include a screenshot or the text from BugSack. Tests, fil
 ## 7. Changelog
 
 **1.0.2**
-- Fix: the bottom end of the list's scroll bar (with the down arrow) reached into the "Group Invite" button. BGF's list now ends 8 px higher, so the scroll bar stays above the buttons. Blizzard's own list (`/bgf off`) has the same overlap; BGF leaves Blizzard's window untouched.
+- Fix: the bottom end of the list's scroll bar (with the down arrow) reached into the "Group Invite" button. BGF's list now ends 22 px higher, above the line over the buttons. Blizzard's own list (`/bgf off`) has the same overlap; BGF leaves Blizzard's window untouched.
 
 **1.0.1**
 - Fix: solo, the role chips you set by hand are now your roles. Before, BGF also required the role from Blizzard's Group Finder, so with no role there (counted as damage) and the healer chip on, every group was sorted out as "damage not wanted".

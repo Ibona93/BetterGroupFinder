@@ -231,7 +231,7 @@ Bei Lua-Fehlern bitte einen Screenshot oder den Text aus BugSack mitschicken. Te
 ## 7. Änderungen
 
 **1.0.2**
-- Fehler behoben: Das untere Ende des Scrollbalkens (mit dem Pfeil nach unten) ragte in den Button „Gruppeneinlad.“. BGFs Liste endet jetzt 8 px höher, der Scrollbalken bleibt über den Buttons. Blizzards eigene Liste (`/bgf off`) hat dieselbe Überschneidung; BGF lässt Blizzards Fenster unverändert.
+- Fehler behoben: Das untere Ende des Scrollbalkens (mit dem Pfeil nach unten) ragte in den Button „Gruppeneinlad.“. BGFs Liste endet jetzt 22 px höher, über der Linie oberhalb der Buttons. Blizzards eigene Liste (`/bgf off`) hat dieselbe Überschneidung; BGF lässt Blizzards Fenster unverändert.
 
 **1.0.1**
 - Fehler behoben: Solo gelten die von Hand gesetzten Rollen-Chips jetzt als deine Rollen. Vorher musste zusätzlich die Rolle im Blizzard-Gruppenfinder passen; ohne Rolle dort (zählt als Schaden) und mit Chip „Heiler“ wurde jede Gruppe mit „Schaden wird nicht gesucht“ aussortiert.

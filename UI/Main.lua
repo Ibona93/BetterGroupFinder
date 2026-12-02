@@ -14,7 +14,7 @@ local UI = {}
 ns.UI = UI
 
 local LIST_TOP = -112          -- Blizzard's list top offset in LFGBrowseFrame
-local LIST_BOTTOM = 48         -- 1.0.2: scroll bar ends above the footer buttons (top at 16 + 28 = 44)
+local LIST_BOTTOM = 62         -- 1.0.2: list and scroll bar end above the frame line over the footer buttons (button top at 16 + 28 = 44)
 local FILTER_TOP = -84
 local GOLD = { 1, 0.82, 0 }
 
