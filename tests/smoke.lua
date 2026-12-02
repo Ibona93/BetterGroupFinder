@@ -1150,5 +1150,21 @@ do
 	check("options: 'Restart tour' text in all 10 languages", allLang)
 end
 
+do
+	-- 1.0.2: the bottom of the scroll bar (and its down arrow) must end above the footer buttons
+	pcall(ns.UI.ApplyLayout)
+	local _, _, _, _, listY = ns.List.scrollBox:GetPoint()
+	local _, _, _, _, barY = ns.List.scrollBar:GetPoint()
+	local barBottom = (listY or 0) + (barY or 0)
+	local tops = {}
+	for _, b in ipairs({ ns.UI.inviteButton, ns.UI.messageButton, ns.UI.requestButton }) do
+		local _, _, by = b:GetPoint()
+		tops[#tops + 1] = (by or 0) + (b.__size.h or 0)
+	end
+	local highest = math.max(unpack(tops))
+	check("scroll bar ends above the footer buttons (" .. barBottom .. " px > " .. highest .. " px)",
+		listY and barY and barBottom > highest)
+end
+
 print(failures == 0 and "\nall smoke checks passed" or ("\n" .. failures .. " smoke checks failed"))
 os.exit(failures == 0 and 0 or 1)

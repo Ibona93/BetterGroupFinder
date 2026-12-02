@@ -58,6 +58,7 @@ Offline tests can't replace the game. Before testing, enter `/console taintLog 1
 | 23 | Switch off all three role chips | groups stay; hint "No role chosen: roles are not filtered" |
 | 24 | Reset / choose a role in Blizzard's Group Finder again | hint disappears, roles automatic as before; with "Damage" chosen in Blizzard's Group Finder, clicking "Healer" adds it and "Damage" stays on |
 | 25 | Category "Quests & zones" in the cases above | no hint (role chips do nothing there) |
+| 26 | Dungeons with enough listings to scroll (filter bar open and closed), look at the bottom right | the scroll bar and its down arrow end above "Group Invite" without touching it; the down arrow can be clicked; the list ends just above the buttons, nothing overlaps on the left either |
 
 ## Files
 

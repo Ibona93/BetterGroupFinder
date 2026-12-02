@@ -24,7 +24,7 @@ local ICON = {
 	launch = "Interface\\Icons\\Spell_Holy_TurnUndead",
 }
 
-ns.NEWS_ORDER = { "1.0.1", "1.0.0", "0.10.2", "0.10.1", "0.10.0", "0.9.0", "0.8.2", "0.8.1", "0.8.0" }
+ns.NEWS_ORDER = { "1.0.2", "1.0.1", "1.0.0", "0.10.2", "0.10.1", "0.10.0", "0.9.0", "0.8.2", "0.8.1", "0.8.0" }
 ns.NEWS_FIRST = "0.8.0"   -- welcome page for new users
 
 ns.NEWS_UI = {
@@ -43,6 +43,16 @@ ns.NEWS_UI = {
 }
 
 ns.NEWS = {
+	["1.0.2"] = {
+		enUS = { title = "What's new in BGF", items = {
+			{ icon = ICON.list, title = "Fix: scroll bar above the buttons",
+				text = "The bottom end of the list's scroll bar, with its down arrow, reached into the \"Group Invite\" button. BGF's list now ends a little higher, so the scroll bar and the buttons no longer overlap." },
+		} },
+		deDE = { title = "Neu in BGF", items = {
+			{ icon = ICON.list, title = "Behoben: Scrollbalken über den Buttons",
+				text = "Das untere Ende des Scrollbalkens mit dem Pfeil nach unten ragte in den Button „Gruppeneinlad.“. BGFs Liste endet jetzt etwas höher, Scrollbalken und Buttons überlappen nicht mehr." },
+		} },
+	},
 	["1.0.1"] = {
 		enUS = { title = "What's new in BGF", items = {
 			{ icon = ICON.reason, title = "Fix: role chips count",
