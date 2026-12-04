@@ -312,7 +312,8 @@ function ns.CheckInstances(verbose)
 			local info = api.GetActivityInfoTable(id)
 			local mapID = info and info.mapID or 0
 			local name = info and (info.fullName or "") or ""
-			if mapID > 0 and not seen[mapID] then
+			-- zones (quests, 0 players) have a map ID too, but no instance name to translate
+			if mapID > 0 and (info.maxNumPlayers or 0) > 0 and not seen[mapID] then
 				seen[mapID] = true
 				local known = ns.INSTANCE_NAMES[mapID] ~= nil
 				if not known and ns.clientLocale == "deDE" then

@@ -361,6 +361,8 @@ do
 		ns.InstanceName({ activityName = "Scharlachrotes Kloster - Bibliothek", activityInfo = { mapID = 99999 } }, "enUS"))
 	check("15t Forever dungeon without map ID: Alcaz Prison (1.1.0)",
 		ns.InstanceName({ activityName = "Gefängnis von Alcaz", activityInfo = { mapID = 123456 } }, "enUS") == "Alcaz Prison")
+	check("15u Forever dungeon by map ID: Hall of Thanes (1.1.0)",
+		ns.InstanceName({ activityName = "Halle der Thanen", activityInfo = { mapID = 3065 } }, "enUS") == "Hall of Thanes")
 	check("15s unknown instance keeps the client name", ns.InstanceName({ activityName = "Neue Instanz", activityInfo = { mapID = 4242 } }, "enUS") == "Neue Instanz")
 end
 

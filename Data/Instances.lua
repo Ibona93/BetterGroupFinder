@@ -35,10 +35,22 @@ ns.INSTANCE_NAMES = {
 	[509]  = { enUS = "Ruins of Ahn'Qiraj",       deDE = "Ruinen von Ahn'Qiraj" },
 	[531]  = { enUS = "Temple of Ahn'Qiraj",      deDE = "Tempel von Ahn'Qiraj" },
 	[533]  = { enUS = "Naxxramas",                deDE = "Naxxramas" },
-	-- New in WoW Forever. Map IDs not known yet: found by the German name inside the activity
-	-- name (German clients); "/bgf check" lists instances that are still missing here.
-	-- English names as Blizzard writes them (Alcaz: "Alcaz Prison", not "Alcaz Island Prison").
-	alcaz  = { enUS = "Alcaz Prison",             deDE = "Gefängnis von Alcaz" },   -- 1.1.0, German name from Felix' client
+	-- Battlegrounds (Group Finder, Classic map IDs; 489/529 seen in the Forever client)
+	[30]   = { enUS = "Alterac Valley",           deDE = "Alteractal" },
+	[489]  = { enUS = "Warsong Gulch",            deDE = "Warsongschlucht" },
+	[529]  = { enUS = "Arathi Basin",             deDE = "Arathibecken" },
+	-- New in WoW Forever (1.1.0). Map IDs and German names from "/bgf check" in Felix' client
+	-- (build 1.60.1.71139, 04.12.2026), English names from Blizzard / method.gg.
+	[2959] = { enUS = "Dalaran",                  deDE = "Dalaran" },
+	[2970] = { enUS = "The Drowned City",         deDE = "Die Versunkene Stadt" },
+	[2974] = { enUS = "Blackmaw Hold",            deDE = "Schwarzschlundfeste" },
+	[2997] = { enUS = "Darkspear Islands",        deDE = "Darkspear-Inseln" },       -- 15v15 battleground
+	[2998] = { enUS = "Excavation Site: Wetlands", deDE = "Ausgrabungsstätte: Sumpfland" },
+	[3001] = { enUS = "Shaper's Terrace",         deDE = "Terrasse des Formers" },
+	[3039] = { enUS = "Krol'dok Stronghold",      deDE = "Feste Krol'dok" },
+	[3065] = { enUS = "Hall of Thanes",           deDE = "Halle der Thanen" },
+	-- Alcaz Prison: map ID not listed by /bgf check (it matched by name), found by its German name
+	alcaz  = { enUS = "Alcaz Prison",             deDE = "Gefängnis von Alcaz" },
 }
 
 -- Other German spellings (Classic names) that point to the same instance.

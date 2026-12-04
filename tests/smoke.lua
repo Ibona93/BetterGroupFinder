@@ -1135,13 +1135,14 @@ do
 	ACT[15] = { fullName = "Gefängnis von Alcaz", shortName = "", categoryID = 2, maxNumPlayers = 5, mapID = 7777 }
 	C_LFGList.GetAvailableCategories = function() return { 2 } end
 	ACT[16] = { fullName = "Neuer Dungeon", shortName = "", categoryID = 2, maxNumPlayers = 5, mapID = 8888 }
-	C_LFGList.GetAvailableActivities = function() return { 11, 12, 13, 15, 16 } end
+	ACT[17] = { fullName = "Durotar", shortName = "", categoryID = 2, maxNumPlayers = 0, mapID = 1 }
+	C_LFGList.GetAvailableActivities = function() return { 11, 12, 13, 15, 16, 17 } end
 	local unknown = ns.CheckInstances(false)
-	check("/bgf check lists only instances without names (new one, not Alcaz or known names)", #unknown == 1 and unknown[1].mapID == 8888,
+	check("/bgf check lists only instances without names (new one, not Alcaz, known names or zones)", #unknown == 1 and unknown[1].mapID == 8888,
 		#unknown)
 	ok, err = pcall(SlashCmdList.BETTERGROUPFINDER, "check")
 	check("/bgf check prints without errors", ok, err)
-	C_LFGList.GetAvailableCategories, C_LFGList.GetAvailableActivities, ACT[15], ACT[16] = nil, nil, nil, nil
+	C_LFGList.GetAvailableCategories, C_LFGList.GetAvailableActivities, ACT[15], ACT[16], ACT[17] = nil, nil, nil, nil, nil
 	_G.C_Spell, _G.GetBuildInfo = oldSpell, oldBuild
 end
 do

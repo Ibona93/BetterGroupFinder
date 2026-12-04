@@ -231,7 +231,7 @@ For Lua errors, please include a screenshot or the text from BugSack. Tests, fil
 
 **1.1.0**
 - New globe button "Search in all languages" next to Refresh, same size as Refresh; the filter button is now a frameless funnel that turns gold while the filter bar is open. The globe: one click searches the chosen category in every language your client offers (e.g. English, German, French, Spanish, Russian, Portuguese), not only in your game language. The globe turns gold while the list shows groups in all languages and turns beige again as soon as Blizzard searches (Refresh, another category, a whole activity group); ticking a single activity does not search, so the list and the globe stay. The tooltip lists the languages.
-- Templates: {instance} now gives "Alcaz Prison" in English templates (German client: "Gefängnis von Alcaz"). Other new Forever dungeons still keep the client name; `/bgf check` now also lists the instances BGF has no names for.
+- Templates: {instance} now also knows the new Forever dungeons (Hall of Thanes, Excavation Site: Wetlands, Dalaran, The Drowned City, Krol'dok Stronghold, Alcaz Prison, Blackmaw Hold, Shaper's Terrace) and the battlegrounds, so English templates on a German client no longer say e.g. "Gefängnis von Alcaz". `/bgf check` now also lists Group Finder instances BGF has no names for.
 
 **1.0.2**
 - Fix: the bottom end of the list's scroll bar (with the down arrow) reached into the "Group Invite" button. BGF's list now ends 22 px higher, above the line over the buttons. Blizzard's own list (`/bgf off`) has the same overlap; BGF leaves Blizzard's window untouched.
