@@ -3,6 +3,13 @@ local _, ns = ...
 ns.RegisterLocale("ptBR", {
 	FILTER_BUTTON_TT = "Filtros do BGF",
 	FILTER_BUTTON_TT2 = "Mostrar ou ocultar a barra de filtros do BGF.",
+	WORLD_BUTTON_TT = "Buscar em todos os idiomas",
+	WORLD_BUTTON_TT2 = "Um clique inicia a busca na hora. Atualizar (Blizzard) continua buscando só no idioma do jogo.",
+	WORLD_ACTIVE = "A lista mostra agora grupos em todos os idiomas.",
+	WORLD_SEARCHING = "Buscando em todos os idiomas...",
+	WORLD_NEED_CATEGORY = "Escolha primeiro uma categoria no canto superior esquerdo, p. ex. Masmorras.",
+	WORLD_NO_LANGUAGES = "Seu cliente não oferece outros idiomas de busca.",
+	WORLD_FAILED = "Não foi possível iniciar a busca em todos os idiomas.",
 	ENABLED = "Filtro BGF ativo",
 	RATING_FOR = "Avaliação para:",
 	YOU = "Você",

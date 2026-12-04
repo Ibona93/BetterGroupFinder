@@ -240,6 +240,9 @@ frame:SetScript("OnEvent", function(_, event, arg1)
 	elseif event == "PLAYER_REGEN_ENABLED" then
 		if ns.UI and ns.UI.OnCombatEnd then ns.UI.OnCombatEnd() end
 		ns.RequestRefresh()
+	elseif event == "LFG_LIST_SEARCH_RESULTS_RECEIVED" or event == "LFG_LIST_SEARCH_FAILED" then
+		if ns.WorldSearch then ns.WorldSearch.OnSearchFinished() end
+		ns.RequestRefresh()
 	elseif event == "PLAYER_LEVEL_UP" or event == "SPELLS_CHANGED" then
 		ns.Engine.InvalidateSpellCheck()
 		ns.RequestRefresh()

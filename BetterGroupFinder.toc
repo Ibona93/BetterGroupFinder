@@ -5,7 +5,7 @@
 ## Notes-deDE: Intelligente Filter, Bewertung der Gruppenzusammensetzung, Favoriten und Nachrichtenvorlagen für den Gruppenfinder von WoW Forever.
 ## Author: Ibona93
 ## X-License: MIT
-## Version: 1.0.2
+## Version: 1.1.0
 ## IconTexture: Interface\AddOns\BetterGroupFinder\Media\Logo
 ## SavedVariables: BetterGroupFinderDB
 ## Category: Group Finder
@@ -45,4 +45,5 @@ UI\Contact.lua
 UI\Options.lua
 UI\WhatsNew.lua
 UI\Tour.lua
+UI\WorldSearch.lua
 UI\Main.lua

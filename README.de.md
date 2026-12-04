@@ -41,6 +41,7 @@ Falls das Spiel das Addon als „veraltet“ markiert, hat sich nach einem Patch
 | Schrift | Feste Größen wie bei Blizzard: Namen 14, alles andere 12. Schriftart wählbar (Standard: die WoW-Schrift). |
 | Eigener Eintrag | Zeigt die Mitglieder deiner Gruppe (Klassenfarbe, Rolle), die noch fehlende Rolle als blasses Symbol und in Zeile 2 „Eure Einträge · Aktivität“. Ohne Punkte. |
 | Abkürzungen | Passt ein Text nicht, kürzt BGF zuerst sinnvoll: „Höhlen d. Wehklagens“, „Ruinen v. Lordaeron“, „Aldarin S.“. Erst dann wird mit „…“ abgeschnitten. Der Tooltip zeigt immer die vollen Namen. |
+| Alle Sprachen | Seit 1.1.0: Weltkugel-Button zwischen „Aktualisieren“ und dem Filter-Button. Ein Klick sucht die gewählte Kategorie (und Aktivitäten) in **allen Sprachen, die dein Client anbietet**; Blizzards Suche deckt nur deine Spielsprache ab. Die Kugel leuchtet, solange die Liste aus so einer Suche stammt, und geht mit Blizzards „Aktualisieren“ oder einer anderen Kategorie/Aktivität wieder aus. Der Tooltip zeigt die Sprachen. |
 | Filterleiste | Filter-Button neben „Aktualisieren“ (bleibt eingedrückt, solange die Leiste offen ist). Abgerundete Chips, Punkt = benötigt, Halbkreis = bevorzugt, Häkchen = gewählte Rolle, Stern = Favorit, türkiser Rand = mit ausgewählt. Eine eigene Zeile **Favoriten**, darunter die Kategorien **Klassen**, **Buffs**, **Dispells** und **Kampf & Hilfsmittel** zum Aufklappen. Zugeklappte Kategorien stehen nebeneinander (grau), mit Zähler für aktive Chips („+ Buffs (2)“); eine geöffnete bekommt eigene Zeilen und einen goldenen Kategorie-Chip. |
 | Filter aus | Haken „BGF-Filter aktiv“ entfernen: die BGF-Ansicht bleibt, aber ohne Punkte, ohne Aussortieren, in Blizzards Reihenfolge. Die Leiste bleibt offen (Filter ausgegraut). |
 | Notausgang | `/bgf off` zeigt Blizzards Originalliste (ohne Filterleiste und Filter-Button), `/bgf on` holt BGF zurück. |
@@ -213,7 +214,7 @@ Werden alle Treffer aussortiert, erscheint oben der Hinweis „Alle X Treffer wu
 - **Sprachen außer Deutsch/Englisch** sind maschinengestützt übersetzt. Korrekturen von Muttersprachlern sind sehr willkommen.
 - **Fensterhöhe:** Mit offener Filterleiste ändert BGF die Höhe von Blizzards Fenster, nur außerhalb des Kampfes, um Taint zu vermeiden.
 - **Spaltenbreiten und Abkürzungen** sind gegen geschätzte Schriftbreiten getestet, nicht im Client gemessen.
-- **Die Suche** selbst startet BGF nie. Sie bleibt geschützt und läuft über Blizzards Aktualisieren-Button.
+- **Die Suche** startet BGF nur, wenn du auf die Weltkugel (alle Sprachen) klickst: Das Spiel erlaubt das nur aus einem echten Mausklick. Alles andere läuft über Blizzards Aktualisieren-Button und Auswahlfelder, die BGF unverändert lässt.
 - **Einladen** ist wie bei Blizzard nur für Einzelspieler möglich. Gruppen erreicht man über die Anfrage an den Leiter.
 
 ---
@@ -229,6 +230,9 @@ Bei Lua-Fehlern bitte einen Screenshot oder den Text aus BugSack mitschicken. Te
 ---
 
 ## 7. Änderungen
+
+**1.1.0**
+- Neuer Weltkugel-Button „In allen Sprachen suchen“ zwischen Aktualisieren und dem Filter-Button: Ein Klick sucht die gewählte Kategorie in allen Sprachen, die dein Client anbietet (z. B. Englisch, Deutsch, Französisch, Spanisch, Russisch, Portugiesisch), nicht nur in deiner Spielsprache. Die Kugel leuchtet, solange die Liste Gruppen in allen Sprachen zeigt; Aktualisieren (Blizzard) oder eine andere Kategorie/Aktivität sucht wieder in deiner Spielsprache. Der Tooltip zeigt die Sprachen.
 
 **1.0.2**
 - Fehler behoben: Das untere Ende des Scrollbalkens (mit dem Pfeil nach unten) ragte in den Button „Gruppeneinlad.“. BGFs Liste endet jetzt 22 px höher, über der Linie oberhalb der Buttons. Blizzards eigene Liste (`/bgf off`) hat dieselbe Überschneidung; BGF lässt Blizzards Fenster unverändert.

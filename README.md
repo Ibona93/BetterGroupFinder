@@ -41,6 +41,7 @@ If the game marks the addon as "out of date", the interface number changed with 
 | Font | Fixed sizes like Blizzard's: names 14, everything else 12. Font face selectable (default: the WoW font). |
 | Your own listing | Shows your group members (class colour, role), the missing role as a faded icon and, in line 2, "Your listings · activity". No points. |
 | Abbreviations | If a text does not fit, BGF first shortens it sensibly (German example: "Höhlen d. Wehklagens"). Only then is it cut off with "…". The tooltip always shows the full names. |
+| All languages | Since 1.1.0: globe button between "Refresh" and the filter button. One click searches the chosen category (and activities) in **every language your client offers**; Blizzard's search only covers your game language. The globe glows while the list comes from such a search and goes out with Blizzard's "Refresh" or another category/activity. The tooltip lists the languages. |
 | Filter bar | Filter button next to "Refresh" (stays pressed while the bar is open). Rounded chips: dot = required, half circle = preferred, tick = selected role, star = favourite, turquoise border = selected along with another chip. A **Favourites** row, below it the categories **Classes**, **Buffs**, **Dispels** and **Combat & utility** to expand. Collapsed categories sit side by side (grey) with a counter for active chips ("+ Buffs (2)"); an open one gets its own rows and a golden category chip. |
 | Filter off | Untick "BGF filter active": the BGF view stays, but without points, without sorting out, in Blizzard's order. The bar stays open (filters greyed out). |
 | Emergency exit | `/bgf off` shows Blizzard's original list (without filter bar and filter button), `/bgf on` brings BGF back. |
@@ -211,7 +212,7 @@ If all results are sorted out, a note appears at the top: "All X results were so
 - **No hooks on Blizzard functions:** BGF follows the Group Finder through its events (results received, search failed, listing changed) and only hooks window scripts (show, hide, refresh button).
 - **Languages other than German/English** are machine-assisted translations. Corrections from native speakers are very welcome.
 - **Window height:** with the filter bar open, BGF changes the height of Blizzard's window, only outside of combat, to avoid taint.
-- **The search** itself is never started by BGF. It stays protected and runs through Blizzard's refresh button.
+- **The search** is only started by BGF when you click the globe (all languages): the game allows it only from a real mouse click. Everything else runs through Blizzard's refresh button and dropdowns, which BGF leaves untouched.
 - **Inviting** only works for single players, like in Blizzard's UI. Groups are reached through a request to the leader.
 
 ---
@@ -227,6 +228,9 @@ For Lua errors, please include a screenshot or the text from BugSack. Tests, fil
 ---
 
 ## 7. Changelog
+
+**1.1.0**
+- New globe button "Search in all languages" between Refresh and the filter button: one click searches the chosen category in every language your client offers (e.g. English, German, French, Spanish, Russian, Portuguese), not only in your game language. The globe glows while the list shows groups in all languages; Refresh (Blizzard) or another category/activity goes back to your game language. The tooltip lists the languages.
 
 **1.0.2**
 - Fix: the bottom end of the list's scroll bar (with the down arrow) reached into the "Group Invite" button. BGF's list now ends 22 px higher, above the line over the buttons. Blizzard's own list (`/bgf off`) has the same overlap; BGF leaves Blizzard's window untouched.

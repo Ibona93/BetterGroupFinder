@@ -3,6 +3,13 @@ local _, ns = ...
 ns.RegisterLocale("koKR", {
 	FILTER_BUTTON_TT = "BGF 필터",
 	FILTER_BUTTON_TT2 = "BGF 필터 막대를 표시하거나 숨깁니다.",
+	WORLD_BUTTON_TT = "모든 언어로 검색",
+	WORLD_BUTTON_TT2 = "클릭하면 바로 검색합니다. 새로고침(블리자드)은 계속 게임 언어로만 검색합니다.",
+	WORLD_ACTIVE = "현재 목록에 모든 언어의 파티가 표시됩니다.",
+	WORLD_SEARCHING = "모든 언어로 검색 중...",
+	WORLD_NEED_CATEGORY = "먼저 왼쪽 위에서 분류를 선택하세요(예: 던전).",
+	WORLD_NO_LANGUAGES = "클라이언트에서 다른 검색 언어를 제공하지 않습니다.",
+	WORLD_FAILED = "모든 언어 검색을 시작할 수 없습니다.",
 	ENABLED = "BGF 필터 사용",
 	RATING_FOR = "평가 대상:",
 	YOU = "나",

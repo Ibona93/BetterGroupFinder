@@ -3,6 +3,13 @@ local _, ns = ...
 ns.RegisterLocale("zhCN", {
 	FILTER_BUTTON_TT = "BGF 筛选",
 	FILTER_BUTTON_TT2 = "显示或隐藏 BGF 筛选栏。",
+	WORLD_BUTTON_TT = "搜索所有语言",
+	WORLD_BUTTON_TT2 = "点击后立即开始搜索。刷新（暴雪）仍只搜索你的游戏语言。",
+	WORLD_ACTIVE = "列表当前显示所有语言的队伍。",
+	WORLD_SEARCHING = "正在搜索所有语言……",
+	WORLD_NEED_CATEGORY = "请先在左上角选择一个类别，例如地下城。",
+	WORLD_NO_LANGUAGES = "你的客户端没有提供其他搜索语言。",
+	WORLD_FAILED = "无法开始所有语言的搜索。",
 	ENABLED = "启用 BGF 筛选",
 	RATING_FOR = "评估对象：",
 	YOU = "你",

@@ -22,9 +22,10 @@ local ICON = {
 	blessing = "Interface\\Icons\\Spell_Holy_SealOfSalvation",
 	crit = "Interface\\Icons\\Spell_Nature_UnyeldingStamina",
 	launch = "Interface\\Icons\\Spell_Holy_TurnUndead",
+	world = "Interface\\Icons\\INV_Misc_Map_01",
 }
 
-ns.NEWS_ORDER = { "1.0.2", "1.0.1", "1.0.0", "0.10.2", "0.10.1", "0.10.0", "0.9.0", "0.8.2", "0.8.1", "0.8.0" }
+ns.NEWS_ORDER = { "1.1.0", "1.0.2", "1.0.1", "1.0.0", "0.10.2", "0.10.1", "0.10.0", "0.9.0", "0.8.2", "0.8.1", "0.8.0" }
 ns.NEWS_FIRST = "0.8.0"   -- welcome page for new users
 
 ns.NEWS_UI = {
@@ -43,6 +44,18 @@ ns.NEWS_UI = {
 }
 
 ns.NEWS = {
+	["1.1.0"] = {
+		enUS = { title = "What's new in BGF", items = {
+			{ icon = ICON.world, title = "Search in all languages",
+				text = "New globe button next to Refresh: one click searches the chosen category in every language your client offers, not only in your game language. The globe glows while the list shows groups in all languages. Refresh (Blizzard) goes back to your game language.",
+				tip = "Hover the globe to see which languages are searched" },
+		} },
+		deDE = { title = "Neu in BGF", items = {
+			{ icon = ICON.world, title = "In allen Sprachen suchen",
+				text = "Neuer Weltkugel-Button neben Aktualisieren: Ein Klick sucht die gewählte Kategorie in allen Sprachen, die dein Client anbietet, nicht nur in deiner Spielsprache. Die Kugel leuchtet, solange die Liste Gruppen in allen Sprachen zeigt. Aktualisieren (Blizzard) sucht wieder in deiner Spielsprache.",
+				tip = "Mit der Maus über die Kugel: Dort steht, welche Sprachen durchsucht werden" },
+		} },
+	},
 	["1.0.2"] = {
 		enUS = { title = "What's new in BGF", items = {
 			{ icon = ICON.list, title = "Fix: scroll bar above the buttons",

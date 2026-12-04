@@ -59,6 +59,15 @@ Offline tests can't replace the game. Before testing, enter `/console taintLog 1
 | 24 | Reset / choose a role in Blizzard's Group Finder again | hint disappears, roles automatic as before; with "Damage" chosen in Blizzard's Group Finder, clicking "Healer" adds it and "Damage" stays on |
 | 25 | Category "Quests & zones" in the cases above | no hint (role chips do nothing there) |
 | 26 | Dungeons with enough listings to scroll (filter bar open and closed), look at the bottom right | the scroll bar and its down arrow end above "Group Invite" without touching it; the down arrow can be clicked; list and scroll bar end above the golden line over the buttons, nothing overlaps on the left either |
+| 27 | Open the Group Finder (Browse), look at the header | globe button sits right of Refresh, BGF's filter button right of the globe; both fit inside the window, Blizzard's gear icon is not covered |
+| 28 | Hover the globe | tooltip "Search in all languages", the languages (yours first), the hint about Refresh |
+| 29 | `/console taintLog 1`, `/reload`, choose Dungeons, click the globe, then open/close the window, change category, click Refresh, `/reload` again | no BugSack error, no "blocked action" message, `Logs/taint.log` has no entry for BetterGroupFinder |
+| 30 | Dungeons, nothing chosen in the activity dropdown, click the globe | BGF shows "Searching in all languages..." briefly, then the list; groups in other languages appear (compare with Refresh); the globe glows |
+| 31 | After 30: click Blizzard's Refresh | globe goes out, list shows only your language again, Refresh button works normally (greys out while searching) |
+| 32 | Click the globe, then pick a single dungeon in the activity dropdown | Blizzard searches again, globe goes out; clicking the globe now searches only that dungeon in all languages |
+| 33 | Click the globe with no category chosen | chat message "Choose a category at the top left first", nothing else happens |
+| 34 | Same as 30 with "Show all level ranges" (Blizzard's gear) on and off | with it off only level-appropriate dungeons appear, with it on all of them, same as Refresh does |
+| 35 | Category "Quests & zones" and "Raids", click the globe | search works like in dungeons |
 
 ## Files
 
@@ -85,6 +94,7 @@ UI/Contact.lua          templates button and menu, placeholders, sending
 UI/Options.lua          options and template editor
 UI/WhatsNew.lua         "What's new" window, what to show at login (tour or news)
 UI/Tour.lua             intro tour window, pictures built from frames and real chips
+UI/WorldSearch.lua      globe button: search in all languages (1.1.0)
 UI/Main.lua             integration into Blizzard's window, header buttons, window height
 Media/Circle.tga        circle texture for chips and icons
 Media/Logo.tga          logo for the addon list (64x64), source: Media/bgf_logo.svg
@@ -102,7 +112,7 @@ The Group Finder is a protected Blizzard UI. To stay taint-free, BGF:
 - doesn't modify Blizzard's own frames (e.g. their group tooltip)
 - sets fonts only via `SetFontObject`
 - doesn't use `UISpecialFrames` (Escape is handled by `Popup.CloseOnEscape`, outside of combat)
-- never calls protected functions such as `C_LFGList.Search`
+- calls `C_LFGList.Search` only from the `OnClick` of its own globe button (`UI/WorldSearch.lua`, since 1.1.0): the search is bound to a hardware event (a real click), never from timers or events, wrapped in `pcall`. BGF writes nothing into Blizzard's frame (not `LFGBrowseFrame.searching`, no dropdown values) and keeps its own search state; the activity list is built without `LFGUtil_GetFilteredActivities` (it reads Blizzard's `CVarCallbackRegistry`). `C_LFGList.SaveLanguageSearchFilter` is not used. Other protected calls (e.g. `C_ReportSystem.SendReport`) stay off-limits
 
 ## Releases
 

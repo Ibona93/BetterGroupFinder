@@ -3,7 +3,8 @@ local _, ns = ...
 --[[
 UI wiring inside Blizzard's Group Finder (LFGParentFrame / LFGBrowseFrame):
   * BGF list over Blizzard's list (Blizzard's list and footer buttons hidden while active)
-  * filter button and view button next to Refresh, filter bar under the header
+  * globe button (all-languages search, UI/WorldSearch.lua) and filter button next to Refresh,
+    filter bar under the header
   * "Templates" button between "Send Message" and "Group Invite"
 The window keeps Blizzard's original width; only the filter bar makes it taller
 (changed out of combat only). Nothing of Blizzard's code is replaced; BGF only hooks,
@@ -110,6 +111,7 @@ function UI.ApplyEnabled()
 	UI.messageButton:SetShown(ui)
 	UI.inviteButton:SetShown(ui)
 	UI.filterButton:SetShown(ui)
+	UI.worldButton:SetShown(ui)
 	UI.ApplyLayout()
 	ns.FilterBar.Update()
 	if ui then ns.RequestRefresh() end
@@ -204,18 +206,24 @@ local function bar(parent, width, height, x, y)
 end
 
 local BUTTON_SIZE = 24          -- fits between Refresh and Blizzard's gear icon
+local WORLD_GAP = 6             -- 1.1.0: space between the globe and the filter button (filter moves 30 px right)
 local UP = "Interface\\Buttons\\UI-SquareButton-Up"
 local DOWN = "Interface\\Buttons\\UI-SquareButton-Down"
 
 local function createHeaderButtons()
 	local L = ns.L
+	-- 1.1.0: globe right of Refresh, BGF's filter button one place further right
+	local globe = ns.WorldSearch.CreateButton(LFGBrowseFrame, BUTTON_SIZE, UP, DOWN)
+	if LFGBrowseFrame.RefreshButton then
+		globe:SetPoint("LEFT", LFGBrowseFrame.RefreshButton, "RIGHT", 0, 0)
+	else
+		globe:SetPoint("TOPRIGHT", -60, -40)
+	end
+	UI.worldButton = globe
+
 	local b = CreateFrame("Button", nil, LFGBrowseFrame)
 	b:SetSize(BUTTON_SIZE, BUTTON_SIZE)
-	if LFGBrowseFrame.RefreshButton then
-		b:SetPoint("LEFT", LFGBrowseFrame.RefreshButton, "RIGHT", 0, 0)
-	else
-		b:SetPoint("TOPRIGHT", -36, -40)
-	end
+	b:SetPoint("LEFT", globe, "RIGHT", WORLD_GAP, 0)
 	b:SetNormalTexture(UP)
 	b:SetPushedTexture(DOWN)
 	b:SetHighlightTexture("Interface\\Buttons\\UI-Common-MouseHilight", "ADD")
@@ -262,6 +270,7 @@ end
 
 function UI.Refresh()
 	if not UI.attached or not LFGBrowseFrame then return end
+	ns.WorldSearch.CheckState()
 	-- full layout, not only colours: chip widths change with their state (markers), and
 	-- states differ per category, so positions must be recalculated after a category change
 	if ns.db.filterOpen and ns.FilterBar.frame and ns.FilterBar.frame:IsShown() then
@@ -280,7 +289,10 @@ function UI.Refresh()
 		local ok, value = pcall(f.CategoryDropdown.GetValue, f.CategoryDropdown)
 		if ok and type(value) == "number" then category = value end
 	end
-	if category == 0 and not f.searching then
+	if ns.WorldSearch.searching then
+		-- Blizzard's frame does not know about the all-languages search (no spinner there)
+		ns.List.SetSections(nil, ns.L.WORLD_SEARCHING)
+	elseif category == 0 and not f.searching then
 		-- Blizzard starts without a category; BGF may not choose one (the search is protected)
 		ns.List.SetSections(nil, ns.L.CHOOSE_CATEGORY)
 	elseif f.searching then
@@ -333,7 +345,11 @@ function UI.Setup()
 	end)
 	if LFGBrowseFrame.RefreshButton then
 		-- a new search starts: show "searching" and clear the list
-		LFGBrowseFrame.RefreshButton:HookScript("OnClick", function() ns.RequestRefresh() end)
+		-- Blizzard's Refresh searches only your game language again: the globe goes out
+		LFGBrowseFrame.RefreshButton:HookScript("OnClick", function()
+			ns.WorldSearch.Reset()
+			ns.RequestRefresh()
+		end)
 	end
 
 	UI.ApplyEnabled()

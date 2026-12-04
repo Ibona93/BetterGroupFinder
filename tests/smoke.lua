@@ -1166,5 +1166,132 @@ do
 		listY and barY and barBottom > highest)
 end
 
+do
+	-- 1.1.0: globe button "Search all languages"
+	print("All-languages search")
+	local WS = ns.WorldSearch
+	local globe = ns.UI.worldButton
+	local _, rel, _, gap = ns.UI.filterButton:GetPoint()
+	check("globe sits right of Refresh, filter button right of the globe (30 px further)",
+		globe and select(2, globe:GetPoint()) == browse.RefreshButton and rel == globe
+		and globe.__size.w + gap == 30, tostring(gap))
+
+	local searches, timers = {}, {}
+	local origSearch, origTimer, origLangs = C_LFGList.Search, _G.C_Timer, C_LFGList.GetAvailableLanguageSearchFilter
+	local origAvail, origCVar = C_LFGList.GetAvailableActivities, _G.C_CVar
+	C_LFGList.Search = function(...) searches[#searches + 1] = { n = select("#", ...), ... } end
+	C_LFGList.GetAvailableLanguageSearchFilter = function() return { "frFR", "deDE", "esES", "enUS", "ruRU", "ptBR" } end
+	ACT[14] = { fullName = "Scholomance", shortName = "", categoryID = 2, maxNumPlayers = 5, minLevelSuggestion = 58, maxLevelSuggestion = 60 }
+	C_LFGList.GetAvailableActivities = function() return { 11, 12, 13, 14 } end
+	local allLevels = false
+	_G.C_CVar = { GetCVarBool = function(name) return name == "disableSuggestedLevelActivityFilter" and allLevels end }
+	-- short delays (refresh) run at once, the 10 s safety timeout is held back
+	_G.C_Timer = { After = function(delay, fn) if delay >= 1 then timers[#timers + 1] = fn else fn() end end }
+
+	local langs = WS.Languages()
+	check("languages: own language first, rest sorted", langs[1] == "deDE" and langs[2] == "enUS" and #langs == 6,
+		table.concat(langs, ","))
+	local acts = WS.CategoryActivities(2)
+	check("category activities without 'Show all level ranges': only suggested for level 22", #acts == 3 and acts[3] == 13,
+		table.concat(acts, ","))
+	allLevels = true
+	check("... with 'Show all level ranges': all of them", #WS.CategoryActivities(2) == 4)
+	allLevels = false
+	C_LFGList.GetActiveEntryInfo = function() return { activityIDs = { 14 } } end
+	check("... own listing's activity always included", #WS.CategoryActivities(2) == 4)
+	C_LFGList.GetActiveEntryInfo = function() return nil end
+
+	ns.Print = function() end
+	categoryValue = 0
+	ok, err = pcall(globe.__scripts.OnClick, globe)
+	check("no category chosen: no search", ok and #searches == 0 and not WS.active, err)
+	categoryValue = 2
+
+	browse.searching = false
+	ok, err = pcall(globe.__scripts.OnClick, globe)
+	local s = searches[1]
+	check("click searches with Blizzard's 7 parameters and a language table", ok and s and s.n == 7 and s[1] == 2
+		and s[2] == 0 and s[3] == 0 and type(s[4]) == "table" and s[4].deDE and s[4].frFR and s[4].ruRU
+		and s[5] == false and s[6] == nil and #s[7] == 3, err)
+	check("... Blizzard's frame is not touched (searching stays false)", browse.searching == false)
+	check("... globe glows, BGF shows 'searching'", WS.active and WS.searching and globe.Glow.__shown
+		and ns.List.hint == ns.L.WORLD_SEARCHING)
+	ok = pcall(globe.__scripts.OnClick, globe)
+	check("second click while searching does not search again", ok and #searches == 1)
+
+	fire("LFG_LIST_SEARCH_RESULTS_RECEIVED")
+	check("results arrive: list shows groups, globe keeps glowing", not WS.searching and WS.active
+		and ns.List.hint == nil and ns.List.sections ~= nil)
+	ns.UI.Refresh()
+	check("... and stays on after a normal refresh", WS.active)
+
+	browse.ActivityDropdown.selectedValues = { 12 }
+	ns.UI.Refresh()
+	check("other activity chosen in Blizzard's dropdown: globe goes out", not WS.active and not globe.Glow.__shown)
+	pcall(globe.__scripts.OnClick, globe)
+	local sel = searches[#searches][7]
+	check("selected activities are passed as a copy", #sel == 1 and sel[1] == 12 and sel ~= browse.ActivityDropdown.selectedValues)
+	browse.ActivityDropdown.selectedValues = {}
+	ns.UI.Refresh()
+	check("... back to 'all activities': goes out again", not WS.active)
+
+	pcall(globe.__scripts.OnClick, globe)
+	fire("LFG_LIST_SEARCH_RESULTS_RECEIVED")
+	browse.RefreshButton.__scripts.OnClick(browse.RefreshButton)
+	check("Blizzard's Refresh: globe goes out", not WS.active)
+
+	pcall(globe.__scripts.OnClick, globe)
+	fire("LFG_LIST_SEARCH_RESULTS_RECEIVED")
+	categoryValue = 3
+	ns.UI.Refresh()
+	check("category change: globe goes out", not WS.active)
+	categoryValue = 2
+
+	pcall(globe.__scripts.OnClick, globe)
+	fire("LFG_LIST_SEARCH_RESULTS_RECEIVED")
+	browse.searching = true
+	ns.UI.Refresh()
+	check("any other Blizzard search: globe goes out", not WS.active)
+	browse.searching = false
+
+	local before = #searches
+	browse.searching = true
+	pcall(globe.__scripts.OnClick, globe)
+	check("no search while Blizzard is searching", #searches == before and not WS.active)
+	browse.searching = false
+
+	pcall(globe.__scripts.OnClick, globe)
+	for _, fn in ipairs(timers) do fn() end
+	check("no answer from the server: 'searching' ends after the timeout", not WS.searching and WS.active)
+
+	C_LFGList.Search = function() error("blocked") end
+	ok = pcall(globe.__scripts.OnClick, globe)
+	check("blocked search is caught (pcall), globe off", ok and not WS.active and not WS.searching)
+
+	C_LFGList.GetAvailableLanguageSearchFilter = nil
+	C_LFGList.Search = function(...) searches[#searches + 1] = { ... } end
+	before = #searches
+	pcall(globe.__scripts.OnClick, globe)
+	check("client without language list: no search", #searches == before)
+
+	local allLang = true
+	for _, lang in ipairs({ "enUS", "deDE", "frFR", "esES", "ptBR", "itIT", "ruRU", "koKR", "zhCN", "zhTW" }) do
+		for _, key in ipairs({ "WORLD_BUTTON_TT", "WORLD_BUTTON_TT2", "WORLD_ACTIVE", "WORLD_SEARCHING",
+			"WORLD_NEED_CATEGORY", "WORLD_NO_LANGUAGES", "WORLD_FAILED" }) do
+			if not ns.Locales[lang][key] then allLang = false end
+		end
+	end
+	check("globe texts in all 10 languages", allLang)
+
+	pcall(SlashCmdList.BETTERGROUPFINDER, "off")
+	check("/bgf off hides the globe", globe.__shown == false)
+	pcall(SlashCmdList.BETTERGROUPFINDER, "on")
+	check("/bgf on shows it again", globe.__shown == true)
+
+	C_LFGList.Search, _G.C_Timer, C_LFGList.GetAvailableLanguageSearchFilter = origSearch, origTimer, origLangs
+	C_LFGList.GetAvailableActivities, _G.C_CVar = origAvail, origCVar
+	WS.Reset()
+end
+
 print(failures == 0 and "\nall smoke checks passed" or ("\n" .. failures .. " smoke checks failed"))
 os.exit(failures == 0 and 0 or 1)
