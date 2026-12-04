@@ -146,7 +146,7 @@ end
 
 function DRAW.templates(p, s)
 	-- the "Templates" button and the menu it opens
-	fakeButton(p, 18, -130, 110, ns.L.REQUEST, true)
+	fakeButton(p, 18, -112, 110, ns.L.REQUEST, true)   -- 1.1.0: 18 px higher, the preview below touched it
 	local menu = box(p, 150, -10, 200, 128, { 0.04, 0.035, 0.03, 0.96 }, { 0.55, 0.45, 0.28 })
 	fs(menu, "GameFontHighlight", { 1, 1, 1 }, 10, -8, s.menu)
 	local sep = menu:CreateTexture(nil, "ARTWORK")
@@ -164,7 +164,7 @@ function DRAW.templates(p, s)
 	local template = ns.GetTemplate(lang, "join_short") or ""
 	local text = template:gsub("{(%w+)}", function(key) return s.fill[key] or "" end)
 	p.PreviewText = text
-	local preview = fs(p, "GameFontHighlightSmall", { 1, 0.5, 1 }, 18, -150, text)
+	local preview = fs(p, "GameFontHighlightSmall", { 1, 0.5, 1 }, 18, -148, text)
 	preview:SetWidth(BOX_W - 36)
 end
 
