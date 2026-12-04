@@ -206,7 +206,11 @@ local function bar(parent, width, height, x, y)
 end
 
 local BUTTON_SIZE = 24          -- fits between Refresh and Blizzard's gear icon
-local WORLD_GAP = 6             -- 1.1.0: space between the globe and the filter button (filter moves 30 px right)
+-- 1.1.0: the square button texture has ~3 px transparent padding per side. Only ~41 px are free
+-- right of Refresh (Felix' screenshot 04.12.2026: with 24 + 6 px the filter button stuck out of the
+-- window), so the frames overlap their padding: small visible gaps, both buttons end 40 px right of Refresh.
+local WORLD_OFFSET = -4         -- globe frame relative to Refresh's right edge
+local WORLD_GAP = -4            -- filter frame relative to the globe's right edge
 local UP = "Interface\\Buttons\\UI-SquareButton-Up"
 local DOWN = "Interface\\Buttons\\UI-SquareButton-Down"
 
@@ -215,7 +219,7 @@ local function createHeaderButtons()
 	-- 1.1.0: globe right of Refresh, BGF's filter button one place further right
 	local globe = ns.WorldSearch.CreateButton(LFGBrowseFrame, BUTTON_SIZE, UP, DOWN)
 	if LFGBrowseFrame.RefreshButton then
-		globe:SetPoint("LEFT", LFGBrowseFrame.RefreshButton, "RIGHT", 0, 0)
+		globe:SetPoint("LEFT", LFGBrowseFrame.RefreshButton, "RIGHT", WORLD_OFFSET, 0)
 	else
 		globe:SetPoint("TOPRIGHT", -60, -40)
 	end

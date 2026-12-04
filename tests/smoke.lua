@@ -1172,9 +1172,10 @@ do
 	local WS = ns.WorldSearch
 	local globe = ns.UI.worldButton
 	local _, rel, _, gap = ns.UI.filterButton:GetPoint()
-	check("globe sits right of Refresh, filter button right of the globe (30 px further)",
-		globe and select(2, globe:GetPoint()) == browse.RefreshButton and rel == globe
-		and globe.__size.w + gap == 30, tostring(gap))
+	local _, globeRel, _, offset = globe:GetPoint()
+	local rightEdge = offset + globe.__size.w + gap + ns.UI.filterButton.__size.w
+	check("globe right of Refresh, filter button right of the globe, both within 41 px of Refresh (fits the window)",
+		globeRel == browse.RefreshButton and rel == globe and rightEdge <= 41, tostring(rightEdge))
 
 	local searches, timers = {}, {}
 	local origSearch, origTimer, origLangs = C_LFGList.Search, _G.C_Timer, C_LFGList.GetAvailableLanguageSearchFilter
