@@ -229,11 +229,8 @@ local strings = {
 
 	SLASH_HELP = "Comandos: /bgf (opciones), /bgf on, /bgf off, /bgf debug",
 
-	OPT_DISCORD = "Discord:",
 
-	OPT_DISCORD_DESC = "Informar de errores, sugerencias, preguntas",
 
-	OPT_DISCORD_HINT = "Haz clic en el campo y pulsa Ctrl+C para copiar (WoW no puede abrir enlaces)",
 	SLASH_ON = "BGF activado.",
 	SLASH_OFF = "BGF desactivado, se muestra la lista original de Blizzard. /bgf on lo reactiva.",
 	DEBUG_ON = "Depuración activada. Pasa el ratón sobre un resultado para ver sus datos.",

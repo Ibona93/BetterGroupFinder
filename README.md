@@ -11,7 +11,7 @@ An addon for the Group Finder of **WoW Forever**:
 Author: **Ibona93** · License: MIT (see [`LICENSE`](LICENSE); bundled fonts: SIL OFL 1.1)
 Game version: WoW Forever **1.60.1, Interface 16001**
 
-**Download:** [CurseForge](https://www.curseforge.com/projects/1736838) · **Feedback:** [Discord](https://discord.gg/4nPNJMYetV) · [GitHub Issues](https://github.com/Ibona93/BetterGroupFinder/issues)
+**Download:** [CurseForge](https://www.curseforge.com/projects/1736838) · **Feedback:** [GitHub Issues](https://github.com/Ibona93/BetterGroupFinder/issues)
 
 ---
 
@@ -49,7 +49,7 @@ If the game marks the addon as "out of date", the interface number changed with 
 | Tooltip | Blizzard's tooltip (members, voice chat, activity) plus the BGF reasoning below it: green = advantage, red = penalty, grey = gap, orange = reason for sorting out. |
 | Templates button | In the footer between "Send message" and "Group invite". Opens the template menu; clicking a template **sends it right away**. |
 | Right-click on a listing | Own context menu: send message, invite (if possible), templates…, plus "Report…" as a note: Blizzard does not allow addons to report (`C_ReportSystem.SendReport`), so reporting works in Blizzard's list after `/bgf off`. |
-| Intro tour | Since 1.0.0: new players get a short tour (6 pages) at their first login instead of "What's new": points, chips, Shift tooltip, filter bar, templates, options and Discord. Every existing user sees it once with 1.0.0. Restart it under Options › "Restart tour". |
+| Intro tour | Since 1.0.0: new players get a short tour (6 pages) at their first login instead of "What's new": points, chips, Shift tooltip, filter bar, templates and options. Every existing user sees it once with 1.0.0. Restart it under Options › "Restart tour". |
 | What's new | After an update, a short "What's new in BGF" window appears once at login. Can be switched off; the options main page shows the same content. |
 | Languages | Interface in all WoW client languages (10 translations). Templates: your game language plus English. |
 
@@ -88,7 +88,7 @@ Menu layout: white heading (what happens), below it the languages in gold (your 
 | `/bgf debug` | Debug output on/off. Hovering a listing prints its raw data (incl. `mapID`, specialisation) to the chat. |
 
 ### Options (`/bgf` or Options › AddOns › BGF - Better Group Finder Forever)
-- **Main page:** version, short description, "Show what's new after updates" with the button "Restart tour", the news of the current version (the version badge opens earlier releases), commands, and at the very bottom the Discord link to copy (click the field, Ctrl+C).
+- **Main page:** version, short description, "Show what's new after updates" with the button "Restart tour", the news of the current version (the version badge opens earlier releases) and the commands.
 - **Display:** **Show points** (with the button "How are points calculated?"), BGF rating in the tooltip, **class colour ring around the role icons** (off = no ring, like Blizzard's), font.
 - **Filter & Chips:** BGF filter active, shown rows/categories/chips, "Show all", "Reset filters", "Restore defaults".
 - **Message templates:** send immediately, templates per language (your own language is preselected and highlighted), "Reset templates of this language".
@@ -219,7 +219,6 @@ If all results are sorted out, a note appears at the top: "All X results were so
 
 ## 6. Feedback and contributing
 
-- **Discord:** [discord.gg/4nPNJMYetV](https://discord.gg/4nPNJMYetV) (forums for bugs and suggestions, plus a German channel)
 - **GitHub Issues:** [github.com/Ibona93/BetterGroupFinder/issues](https://github.com/Ibona93/BetterGroupFinder/issues)
 - **CurseForge:** comments on the project page
 
@@ -232,6 +231,7 @@ For Lua errors, please include a screenshot or the text from BugSack. Tests, fil
 **1.1.0**
 - New globe button "Search in all languages" next to Refresh, same size as Refresh; the filter button is now a frameless funnel that turns gold while the filter bar is open. The globe: one click searches the chosen category in every language your client offers (e.g. English, German, French, Spanish, Russian, Portuguese), not only in your game language. The globe turns gold while the list shows groups in all languages and turns beige again as soon as Blizzard searches (Refresh, another category, a whole activity group); ticking a single activity does not search, so the list and the globe stay. The tooltip lists the languages.
 - Templates: {instance} now also knows the new Forever dungeons (Hall of Thanes, Excavation Site: Wetlands, Dalaran, The Drowned City, Krol'dok Stronghold, Alcaz Prison, Blackmaw Hold, Shaper's Terrace) and the battlegrounds, so English templates on a German client no longer say e.g. "Gefängnis von Alcaz". `/bgf check` now also lists Group Finder instances BGF has no names for.
+- The Discord server is closed: the link is gone from the options, the intro tour (its last page now shows the options) and the "What's new" pages. Feedback: comments on CurseForge or GitHub Issues.
 
 **1.0.2**
 - Fix: the bottom end of the list's scroll bar (with the down arrow) reached into the "Group Invite" button. BGF's list now ends 22 px higher, above the line over the buttons. Blizzard's own list (`/bgf off`) has the same overlap; BGF leaves Blizzard's window untouched.
@@ -242,13 +242,13 @@ For Lua errors, please include a screenshot or the text from BugSack. Tests, fil
 - Orange hint next to the role chips when no role is chosen in Blizzard's Group Finder (BGF counts you as damage) or all role chips are off.
 
 **1.0.0** (launch of WoW Forever)
-- Intro tour: a short window with six pages explains points, chips, the Shift tooltip, the filter bar with your own default, message templates and the options (with the Discord link). New installs get it at their first login instead of "What's new"; with 1.0.0 every existing user sees it once. Restart it from the options main page.
+- Intro tour: a short window with six pages explains points, chips, the Shift tooltip, the filter bar with your own default, message templates and the options. New installs get it at their first login instead of "What's new"; with 1.0.0 every existing user sees it once. Restart it from the options main page.
 - New chip *crit buff*: Moonkin Form and Leader of the Pack give the party +3 % crit (druid talents, so "may bring" only).
 - Salvation is no longer taught in the launch client (server hotfixes of 30/31 Oct 2026), so its chip is gone; saved settings for it are cleaned up.
 - Turn Undead notes that the Retribution talent Turn Evil makes it work on demons too.
 
 **0.10.2**
-- Discord: the invite link (discord.gg/4nPNJMYetV) can be copied from the bottom of the options main page; mentioned on the "What's new" page 0.10.2 and on the welcome page.
+- Discord link at the bottom of the options main page (removed again in 1.1.0).
 - Blizzard renamed "Blessing of Salvation" to "Salvation" (beta build of 16 Oct 2026, same spell ID 1038). Chip name updated in all 10 languages.
 
 **0.10.1**

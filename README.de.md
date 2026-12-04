@@ -11,7 +11,7 @@ Erweiterung für den Gruppenfinder von **WoW Forever**:
 Autor: **Ibona93** · Lizenz: MIT (siehe [`LICENSE`](LICENSE); mitgelieferte Schriften: SIL OFL 1.1)
 Spielversion: WoW Forever **1.60.1, Interface 16001**
 
-**Download:** [CurseForge](https://www.curseforge.com/projects/1736838) · **Feedback:** [Discord](https://discord.gg/4nPNJMYetV) · [GitHub Issues](https://github.com/Ibona93/BetterGroupFinder/issues)
+**Download:** [CurseForge](https://www.curseforge.com/projects/1736838) · **Feedback:** [GitHub Issues](https://github.com/Ibona93/BetterGroupFinder/issues)
 
 ---
 
@@ -49,7 +49,7 @@ Falls das Spiel das Addon als „veraltet“ markiert, hat sich nach einem Patch
 | Tooltip | Blizzards Tooltip (Mitglieder, Voicechat, Aktivität) plus darunter die BGF-Begründung: grün = Vorteil, rot = Abzug, grau = Lücke, orange = Ausschlussgrund. |
 | Vorlagen-Button | Im Footer zwischen „Nachricht senden“ und „Gruppeneinladung“. Öffnet das Vorlagen-Menü; ein Klick auf eine Vorlage **sendet sofort**. |
 | Rechtsklick auf Eintrag | Eigenes Kontextmenü: Nachricht senden, Einladen (wenn möglich), Vorlagen …, dazu „Melden …“ als Hinweis: Melden erlaubt Blizzard Addons nicht (`C_ReportSystem.SendReport` „Not allowed to be called by addons“), es geht in Blizzards Liste nach `/bgf off`. |
-| Einführungs-Tour | Seit 1.0.0: Neue Spieler bekommen beim ersten Login statt „Neu in BGF“ eine kurze Tour (6 Seiten): Punkte, Chips, Tooltip mit Umschalt, Filterleiste, Vorlagen, Optionen und Discord. Alle bisherigen Nutzer sehen sie mit 1.0.0 einmal. Neu starten über Optionen › „Tour erneut starten“. |
+| Einführungs-Tour | Seit 1.0.0: Neue Spieler bekommen beim ersten Login statt „Neu in BGF“ eine kurze Tour (6 Seiten): Punkte, Chips, Tooltip mit Umschalt, Filterleiste, Vorlagen und Optionen. Alle bisherigen Nutzer sehen sie mit 1.0.0 einmal. Neu starten über Optionen › „Tour erneut starten“. |
 | Neu in BGF | Nach einem Update erscheint beim Einloggen einmal ein kurzes Fenster „Neu in BGF“. Abschaltbar; die Hauptseite der Optionen zeigt dieselben Inhalte. |
 | Sprachen | Oberfläche in allen Clientsprachen (10 Übersetzungen). Vorlagen: deine Spielsprache plus Englisch. |
 
@@ -88,7 +88,7 @@ Aufbau des Menüs: weiße Überschrift (was passiert), darunter die Sprachen in 
 | `/bgf debug` | Debug-Ausgabe an/aus. Beim Hovern über einen Eintrag werden dessen Rohdaten (inkl. `mapID`, Spezialisierung) in den Chat geschrieben. |
 
 ### Optionen (`/bgf` oder Optionen → AddOns → BGF - Better Group Finder Forever)
-- **Hauptseite:** Version, kurze Beschreibung, „Neu in BGF“ nach Updates anzeigen mit Knopf „Tour erneut starten“, darunter die Neuerungen der aktuellen Version direkt auf der Seite (Versionsabzeichen öffnet frühere Releases), Befehle, ganz unten der Discord-Link zum Kopieren (Feld anklicken, Strg+C).
+- **Hauptseite:** Version, kurze Beschreibung, „Neu in BGF“ nach Updates anzeigen mit Knopf „Tour erneut starten“, darunter die Neuerungen der aktuellen Version direkt auf der Seite (Versionsabzeichen öffnet frühere Releases) und die Befehle.
 - **Anzeige:** **Punkte anzeigen** (mit Button „Wie entstehen die Punkte?“), BGF-Bewertung im Tooltip, **Rollensymbole in Klassenfarbe umranden** (aus = kein Ring, wie bei Blizzard), Schriftart.
 - **Filter & Chips:** BGF-Filter aktiv, angezeigte Zeilen/Kategorien/Chips, „Alle anzeigen“, „Filter zurücksetzen“, „Standards wiederherstellen“.
 - **Nachrichtenvorlagen:** Sofort senden, Vorlagen je Sprache (die eigene Sprache ist vorausgewählt und hervorgehoben), „Vorlagen dieser Sprache zurücksetzen“.
@@ -221,7 +221,6 @@ Werden alle Treffer aussortiert, erscheint oben der Hinweis „Alle X Treffer wu
 
 ## 6. Feedback und Mitmachen
 
-- **Discord:** [discord.gg/4nPNJMYetV](https://discord.gg/4nPNJMYetV) (Foren für Bugs und Vorschläge, dazu ein deutscher Kanal)
 - **GitHub Issues:** [github.com/Ibona93/BetterGroupFinder/issues](https://github.com/Ibona93/BetterGroupFinder/issues)
 - **CurseForge:** Kommentare auf der Projektseite
 
@@ -234,6 +233,7 @@ Bei Lua-Fehlern bitte einen Screenshot oder den Text aus BugSack mitschicken. Te
 **1.1.0**
 - Neuer Weltkugel-Button „In allen Sprachen suchen“ neben Aktualisieren, so groß wie Aktualisieren; der Filter-Button ist jetzt ein Trichter ohne Rahmen, der golden wird, solange die Filterleiste offen ist. Die Kugel: Ein Klick sucht die gewählte Kategorie in allen Sprachen, die dein Client anbietet (z. B. Englisch, Deutsch, Französisch, Spanisch, Russisch, Portugiesisch), nicht nur in deiner Spielsprache. Die Kugel wird golden, solange die Liste Gruppen in allen Sprachen zeigt, und wieder beige, sobald Blizzard sucht (Aktualisieren, andere Kategorie, eine ganze Aktivitätsgruppe); einen einzelnen Dungeon anzuhaken startet keine Suche, Liste und Kugel bleiben dann. Der Tooltip zeigt die Sprachen.
 - Vorlagen: {instance} kennt jetzt auch die neuen Forever-Dungeons (Halle der Thanen, Ausgrabungsstätte: Sumpfland, Dalaran, Die Versunkene Stadt, Feste Krol'dok, Gefängnis von Alcaz, Schwarzschlundfeste, Terrasse des Formers) und die Schlachtfelder; englische Vorlagen schreiben also z. B. „Alcaz Prison“ statt „Gefängnis von Alcaz“. `/bgf check` listet jetzt auch Gruppenfinder-Instanzen, für die BGF keine Namen kennt.
+- Der Discord-Server ist geschlossen: Der Link ist aus den Optionen, der Einführungs-Tour (die letzte Seite zeigt jetzt die Optionen) und den „Neu in BGF“-Seiten verschwunden. Feedback: Kommentare auf CurseForge oder GitHub Issues.
 
 **1.0.2**
 - Fehler behoben: Das untere Ende des Scrollbalkens (mit dem Pfeil nach unten) ragte in den Button „Gruppeneinlad.“. BGFs Liste endet jetzt 22 px höher, über der Linie oberhalb der Buttons. Blizzards eigene Liste (`/bgf off`) hat dieselbe Überschneidung; BGF lässt Blizzards Fenster unverändert.
@@ -244,13 +244,13 @@ Bei Lua-Fehlern bitte einen Screenshot oder den Text aus BugSack mitschicken. Te
 - Oranger Hinweis neben den Rollen-Chips, wenn im Blizzard-Gruppenfinder keine Rolle gewählt ist (BGF rechnet dann mit Schaden) oder alle Rollen-Chips aus sind.
 
 **1.0.0** (Start von WoW Forever)
-- Einführungs-Tour: Ein kleines Fenster mit sechs Seiten erklärt Punkte, Chips, den Tooltip mit Umschalt, die Filterleiste mit eigenem Standard, Nachrichtenvorlagen und die Optionen (mit Discord-Link). Neuinstallationen bekommen sie beim ersten Login statt „Neu in BGF“; mit 1.0.0 sehen sie alle bisherigen Nutzer einmal. Neu starten über die Optionen-Hauptseite.
+- Einführungs-Tour: Ein kleines Fenster mit sechs Seiten erklärt Punkte, Chips, den Tooltip mit Umschalt, die Filterleiste mit eigenem Standard, Nachrichtenvorlagen und die Optionen. Neuinstallationen bekommen sie beim ersten Login statt „Neu in BGF“; mit 1.0.0 sehen sie alle bisherigen Nutzer einmal. Neu starten über die Optionen-Hauptseite.
 - Neuer Chip *Krit-Buff*: Mondkingestalt und Rudelführer geben der Gruppe +3 % Krit (Druiden-Talente, daher nur „evtl.“).
 - Rettung wird im Launch-Client nicht mehr gelehrt (Server-Hotfixes vom 30./31.10.2026), der Chip ist deshalb weg; gespeicherte Einstellungen dazu werden aufgeräumt.
 - Untote vertreiben zeigt an, dass es mit dem Vergeltungs-Talent „Böses vertreiben“ auch auf Dämonen wirkt.
 
 **0.10.2**
-- Discord: Der Einladungslink (discord.gg/4nPNJMYetV) steht zum Kopieren ganz unten auf der Optionen-Hauptseite; Hinweis auf der „Neu in BGF“-Seite 0.10.2 und auf der Willkommensseite.
+- Discord-Link ganz unten auf der Optionen-Hauptseite (mit 1.1.0 wieder entfernt).
 - Blizzard hat „Segen der Rettung“ in „Rettung“ umbenannt (Beta-Build vom 16.10.2026, gleiche Zauber-ID 1038). Chip-Name in allen 10 Sprachen angepasst.
 
 **0.10.1**

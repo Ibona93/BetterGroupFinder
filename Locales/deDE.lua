@@ -229,11 +229,8 @@ ns.RegisterLocale("deDE", {
 
 	SLASH_HELP = "Befehle: /bgf (Optionen), /bgf on, /bgf off, /bgf debug",
 
-	OPT_DISCORD = "Discord:",
 
-	OPT_DISCORD_DESC = "Fehler melden, Wünsche, Fragen",
 
-	OPT_DISCORD_HINT = "Feld anklicken, dann Strg+C zum Kopieren (WoW kann keine Links öffnen)",
 	SLASH_ON = "BGF eingeschaltet.",
 	SLASH_OFF = "BGF ausgeschaltet, Blizzards Originalliste wird angezeigt. /bgf on schaltet es wieder ein.",
 	DEBUG_ON = "Debug-Ausgabe an. Fahre über einen Treffer, um seine Rohdaten auszugeben.",

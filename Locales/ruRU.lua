@@ -229,11 +229,8 @@ ns.RegisterLocale("ruRU", {
 
 	SLASH_HELP = "Команды: /bgf (настройки), /bgf on, /bgf off, /bgf debug",
 
-	OPT_DISCORD = "Discord:",
 
-	OPT_DISCORD_DESC = "Ошибки, пожелания, вопросы",
 
-	OPT_DISCORD_HINT = "Щёлкните по полю и нажмите Ctrl+C, чтобы скопировать (WoW не открывает ссылки)",
 	SLASH_ON = "BGF включен.",
 	SLASH_OFF = "BGF выключен, показан исходный список Blizzard. /bgf on включает снова.",
 	DEBUG_ON = "Отладка включена. Наведите курсор на результат, чтобы вывести его данные.",

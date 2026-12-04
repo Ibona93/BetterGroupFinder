@@ -375,10 +375,8 @@ do
 		and _G.BGFWhatsNew and _G.BGFWhatsNew.__shown and _G.BGFWhatsNew.version == ns.VERSION, err)
 	_G.BGFWhatsNew:Hide()
 	local last = ns.Tour.pictures[#ns.TourPages()]
-	check("tour: Discord field on the last page holds the invite link", last and last.Edit
-		and last.Edit.__text == ns.DISCORD_URL)
-	if last and last.Edit then last.Edit.__scripts.OnTextChanged(last.Edit, true) end
-	check("tour: typing into the Discord field puts the link back", last and last.Edit.__text == ns.DISCORD_URL)
+	check("tour: last page shows the options overview (1.1.0: no Discord field any more)", last and last.Restart
+		and last.Feedback and last.Edit == nil)
 end
 local newsWin = _G.BGFWhatsNew
 ok, err = pcall(fire, "PLAYER_ENTERING_WORLD", true, false)
@@ -1029,26 +1027,21 @@ check("options open on a sub page", okOpen, errOpen)
 local mainPage = ns.Options.Pages.main
 check("main page shows the release notes of this version (no 'What's new' button)", mainPage.newsVersion == ns.VERSION
 	and mainPage.Badge and mainPage.Badge.version == ns.VERSION)
-local dbox = mainPage.DiscordBox
-check("main page: Discord field shows the invite link", dbox and dbox:GetText() == ns.DISCORD_URL
-	and ns.DISCORD_URL:match("^https://discord%.gg/%w+$") ~= nil)
-dbox:SetText("oops")
-dbox:GetScript("OnTextChanged")(dbox, true)
-check("... typing in it puts the link back", dbox:GetText() == ns.DISCORD_URL)
-check("... label and hint texts exist in all 10 languages", (function()
-	for loc, t in pairs(ns.Locales) do
-		if not (t.OPT_DISCORD and t.OPT_DISCORD_DESC and t.OPT_DISCORD_HINT) then return false, loc end
+check("1.1.0: Discord is gone (no field, no texts, no news tiles)", (function()
+	if mainPage.DiscordBox or ns.DISCORD_URL then return false end
+	for _, t in pairs(ns.Locales) do
+		if t.OPT_DISCORD or t.OPT_DISCORD_DESC or t.OPT_DISCORD_HINT then return false end
 	end
-	return true
-end)())
-check("release notes 0.10.2 and the welcome page mention the Discord link", (function()
-	for _, v in ipairs({ "0.10.2", ns.NEWS_FIRST }) do
+	for _, page in pairs(ns.NEWS) do
 		for _, lang in ipairs({ "enUS", "deDE" }) do
-			local found = false
-			for _, it in ipairs(ns.NEWS[v][lang].items) do
-				if ((it.text or "") .. (it.tip or "")):find("discord.gg/4nPNJMYetV", 1, true) then found = true end
+			for _, it in ipairs(page[lang] and page[lang].items or {}) do
+				if ((it.title or "") .. (it.text or "") .. (it.tip or "")):lower():find("discord", 1, true) then return false end
 			end
-			if not found then return false end
+		end
+	end
+	for _, pages in pairs(ns.TOUR) do
+		for _, pg in ipairs(pages) do
+			if ((pg.text or "") .. (pg.title or "")):lower():find("discord", 1, true) then return false end
 		end
 	end
 	return true

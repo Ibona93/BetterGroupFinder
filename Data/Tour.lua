@@ -56,9 +56,10 @@ ns.TOUR = {
 			tip = "Change the texts and languages in the options",
 			s = { menu = "Request to Thrall", lang = "English",
 				preview = "Hi, Priest (Healer), lvl 22, for The Deadmines - room left?" } },
-		{ ill = "discord", title = "Almost done!",
+		{ ill = "options", title = "Almost done!",
 			text = "Everything else is in the options: display, showing and hiding chips, templates and \"What's new\". You can start this tour again there any time.",
-			s = { head = "Questions, bugs, ideas?", line = "Join the BGF Discord." } },
+			s = { head = "Options", pages = { "Display", "Filter & chips", "Message templates" },
+				restart = "Restart tour", feedback = "Questions, bugs, ideas? Comments on CurseForge" } },
 	},
 	deDE = {
 		{ ill = "points", title = "Punkte und Farben",
@@ -90,9 +91,10 @@ ns.TOUR = {
 			tip = "Texte und Sprachen passt du in den Optionen an",
 			s = { menu = "Anfrage an Thrall", lang = "Deutsch",
 				preview = "Hi, Priester (Heiler), St. 22, für Die Todesminen - noch Platz?" } },
-		{ ill = "discord", title = "Fast geschafft!",
+		{ ill = "options", title = "Fast geschafft!",
 			text = "Alles Weitere findest du in den Optionen: Anzeige, Chips ein- und ausblenden, Vorlagen und „Neu in BGF“. Die Tour kannst du dort jederzeit neu starten.",
-			s = { head = "Fragen, Bugs, Ideen?", line = "Komm auf den BGF-Discord." } },
+			s = { head = "Optionen", pages = { "Anzeige", "Filter & Chips", "Nachrichtenvorlagen" },
+				restart = "Tour erneut starten", feedback = "Fragen, Bugs, Ideen? Kommentare auf CurseForge" } },
 	},
 }
 

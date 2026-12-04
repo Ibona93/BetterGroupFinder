@@ -2,7 +2,7 @@ local _, ns = ...
 
 --[[
 Introduction tour (1.0.0): a small window with six pages (points, chips, tooltip, filter bar,
-templates, options + Discord). Shown once at login instead of "What's new" when
+templates, options). Shown once at login instead of "What's new" when
 BetterGroupFinderDB.tourSeen is missing: new installs, and with 1.0.0 every existing user once.
 Restart from the options main page.
 
@@ -164,37 +164,17 @@ function DRAW.templates(p, s)
 	preview:SetWidth(BOX_W - 36)
 end
 
-function DRAW.discord(p, s)
-	local logo = dot(p, 40, -40, 80, 0.35, 0.4, 0.95)
-	local face = box(p, 58, -64, 44, 32, { 1, 1, 1 }, { 1, 1, 1 })
-	dot(face, 10, -10, 8, 0.35, 0.4, 0.95)
-	dot(face, 26, -10, 8, 0.35, 0.4, 0.95)
-	p.Logo = logo
-	fs(p, "GameFontNormalLarge", GOLD, 150, -36, s.head)
-	fs(p, "GameFontHighlight", TEXT, 150, -62, s.line)
-	local edit = CreateFrame("EditBox", nil, p, "InputBoxTemplate")
-	edit:SetSize(260, 22)
-	edit:SetPoint("TOPLEFT", 156, -84)
-	edit:SetAutoFocus(false)
-	edit:SetText(ns.DISCORD_URL)
-	edit:SetCursorPosition(0)
-	-- read-only like the field in the options: typing puts the link back right away
-	edit:SetScript("OnTextChanged", function(self, userInput)
-		if userInput and self:GetText() ~= ns.DISCORD_URL then
-			self:SetText(ns.DISCORD_URL)
-			self:HighlightText()
-		end
-	end)
-	edit:SetScript("OnEditFocusGained", function(self) self:HighlightText() end)
-	edit:SetScript("OnMouseUp", function(self) self:HighlightText() end)
-	edit:SetScript("OnEditFocusLost", function(self)
-		self:HighlightText(0, 0)
-		self:SetCursorPosition(0)
-	end)
-	edit:SetScript("OnEnterPressed", function(self) self:ClearFocus() end)
-	edit:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
-	p.Edit = edit
-	fs(p, "GameFontDisableSmall", GREY, 150, -114, ns.TourUI().copy)
+-- 1.1.0: options overview instead of the Discord field (server closed, Felix 04.12.2026)
+function DRAW.options(p, s)
+	local panel = box(p, 40, -18, 230, 134, { 0.08, 0.06, 0.04 }, { 0.6, 0.48, 0.25 })
+	fs(panel, "GameFontNormalLarge", GOLD, 14, -12, s.head)
+	for i, name in ipairs(s.pages) do
+		fs(panel, "GameFontHighlight", TEXT, 26, -24 - i * 22, name)
+	end
+	p.Restart = fakeButton(p, 300, -56, 170, s.restart, true)
+	local fb = fs(p, "GameFontDisableSmall", GREY, 40, -164, s.feedback)
+	fb:SetWidth(BOX_W - 80)
+	p.Feedback = fb
 end
 
 local function picture(i, page)
