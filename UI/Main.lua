@@ -210,14 +210,14 @@ end
 nicely (24 px: filter button out of the window; 22 px: too cramped). Now:
   * globe = same size and texture as Blizzard's Refresh (32 px, 16 px icon), its frame overlapping
     the ~4.5 px transparent padding of both textures, so about 3 px are visible between them
-  * filter = frameless gold funnel (like the gear above it), dimmed while the bar is closed,
-    full gold with a soft glow while it is open
+  * filter = frameless funnel (like the gear above it): in the gear's muted beige while the bar
+    is closed, gold while it is open or hovered (a glow behind it looked out of place, Felix 04.12.)
 ]]
 local GLOBE_SIZE = 32           -- Blizzard's Refresh: <Size x="32" y="32"/>
 local GLOBE_OFFSET = -6         -- globe frame relative to Refresh's right edge
 local FILTER_SIZE = 16          -- click area of the frameless funnel
 local FILTER_GAP = -3           -- filter frame relative to the globe's right edge (Felix: 1-2 px further left)
-local FILTER_DIM = 0.8          -- closed bar: like Blizzard's gear icon
+local FILTER_CLOSED = { 0.66, 0.6, 0.5 }   -- closed bar: muted beige like Blizzard's gear icon
 local UP = "Interface\\Buttons\\UI-SquareButton-Up"
 local DOWN = "Interface\\Buttons\\UI-SquareButton-Down"
 
@@ -234,22 +234,12 @@ local function createHeaderButtons()
 	local b = CreateFrame("Button", nil, LFGBrowseFrame)
 	b:SetSize(FILTER_SIZE, FILTER_SIZE)
 	b:SetPoint("LEFT", globe, "RIGHT", FILTER_GAP, 0)
-	-- soft glow behind the funnel while the filter bar is open
-	b.Glow = b:CreateTexture(nil, "BACKGROUND")
-	b.Glow:SetTexture("Interface\\Minimap\\UI-Minimap-ZoomButton-Highlight")
-	b.Glow:SetBlendMode("ADD")
-	b.Glow:SetVertexColor(GOLD[1], GOLD[2], GOLD[3], 0.9)
-	b.Glow:SetSize(26, 26)
-	b.Glow:SetPoint("CENTER")
-	b.Glow:Hide()
 	b.Icon = CreateFrame("Frame", nil, b)
 	b.Icon:SetSize(14, 14)
 	b.Icon:SetPoint("CENTER")
 	b.Icon:SetScale(1.2)
 	-- three lines getting shorter (funnel)
-	bar(b.Icon, 11, 2, 0, 3)
-	bar(b.Icon, 7, 2, 0, 0)
-	bar(b.Icon, 3, 2, 0, -3)
+	b.Bars = { bar(b.Icon, 11, 2, 0, 3), bar(b.Icon, 7, 2, 0, 0), bar(b.Icon, 3, 2, 0, -3) }
 	b:SetScript("OnMouseDown", function(self) self.Icon:SetPoint("CENTER", -1, -1) end)
 	b:SetScript("OnMouseUp", function() UI.UpdateFilterButton() end)
 	b:SetScript("OnClick", function()
@@ -274,16 +264,17 @@ local function createHeaderButtons()
 	UI.filterButton = b
 end
 
--- Open filter bar: the funnel is full gold and glows; closed: dimmed (bright on hover).
+-- Open filter bar (or hover): gold funnel; closed: muted beige like the gear.
 function UI.UpdateFilterButton()
 	local b = UI.filterButton
 	if not b then return end
 	local open = ns.db.filterOpen and ns.FilterBar.frame and ns.FilterBar.frame:IsShown() or false
 	b.pressed = open
-	b.Glow:SetShown(open)
+	local color = (open or b.hover) and GOLD or FILTER_CLOSED
+	b.tint = color
+	for _, t in ipairs(b.Bars) do t:SetColorTexture(color[1], color[2], color[3], 1) end
 	b.Icon:ClearAllPoints()
 	b.Icon:SetPoint("CENTER", 0, 0)
-	b.Icon:SetAlpha((open or b.hover) and 1 or FILTER_DIM)
 end
 
 -------------------------------------------------------------------------------

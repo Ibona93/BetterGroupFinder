@@ -1181,13 +1181,14 @@ do
 	local fb = ns.UI.filterButton
 	local wasOpen = ns.db.filterOpen
 	if wasOpen then pcall(fb.__scripts.OnClick) end
-	check("filter funnel without frame: dimmed, no glow while the bar is closed",
-		fb.Glow and not fb.Glow.__shown and fb.Icon.__alpha == 0.8 and not rawget(fb, "__normal"))
+	local function gold() return fb.tint and fb.tint[1] == 1 and fb.tint[2] == 0.82 end
+	check("filter funnel without frame: muted like the gear while the bar is closed", fb.tint and not gold() and #fb.Bars == 3)
 	fb.__scripts.OnEnter(fb)
-	check("... bright on hover", fb.Icon.__alpha == 1)
+	check("... gold on hover", gold())
 	fb.__scripts.OnLeave(fb)
+	check("... muted again after hover", not gold())
 	pcall(fb.__scripts.OnClick)
-	check("... full gold with glow while the bar is open", fb.Glow.__shown and fb.Icon.__alpha == 1)
+	check("... gold while the bar is open", gold())
 	if not wasOpen then pcall(fb.__scripts.OnClick) end
 
 	local searches, timers = {}, {}
