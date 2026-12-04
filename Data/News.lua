@@ -47,12 +47,12 @@ ns.NEWS = {
 	["1.1.0"] = {
 		enUS = { title = "What's new in BGF", items = {
 			{ icon = ICON.world, title = "Search in all languages",
-				text = "New globe button next to Refresh: one click searches the chosen category in every language your client offers, not only in your game language. The globe glows while the list shows groups in all languages. Refresh (Blizzard) goes back to your game language.",
+				text = "New globe button next to Refresh: one click searches the chosen category in every language your client offers, not only in your game language. The globe turns gold while the list shows groups in all languages. Refresh (Blizzard) goes back to your game language.",
 				tip = "Hover the globe to see which languages are searched" },
 		} },
 		deDE = { title = "Neu in BGF", items = {
 			{ icon = ICON.world, title = "In allen Sprachen suchen",
-				text = "Neuer Weltkugel-Button neben Aktualisieren: Ein Klick sucht die gewählte Kategorie in allen Sprachen, die dein Client anbietet, nicht nur in deiner Spielsprache. Die Kugel leuchtet, solange die Liste Gruppen in allen Sprachen zeigt. Aktualisieren (Blizzard) sucht wieder in deiner Spielsprache.",
+				text = "Neuer Weltkugel-Button neben Aktualisieren: Ein Klick sucht die gewählte Kategorie in allen Sprachen, die dein Client anbietet, nicht nur in deiner Spielsprache. Die Kugel wird golden, solange die Liste Gruppen in allen Sprachen zeigt. Aktualisieren (Blizzard) sucht wieder in deiner Spielsprache.",
 				tip = "Mit der Maus über die Kugel: Dort steht, welche Sprachen durchsucht werden" },
 		} },
 	},

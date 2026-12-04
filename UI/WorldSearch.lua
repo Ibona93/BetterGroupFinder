@@ -22,7 +22,7 @@ local WS = {}
 ns.WorldSearch = WS
 
 WS.searching = false   -- our search is running (Blizzard's frame does not know about it)
-WS.active = false      -- the list comes from an all-languages search (globe glows)
+WS.active = false      -- the list comes from an all-languages search (globe gold)
 local signature        -- category + activities of the last all-languages search
 local searchToken = 0  -- guards the timeout against an older search
 
@@ -224,35 +224,51 @@ end
 
 local GOLD = { 1, 0.82, 0 }
 local DARK = { 0.11, 0.09, 0.06 }
+-- inactive icons in the muted beige of Blizzard's gear icon, gold while active or hovered
+-- (Felix 04.12.2026: no glow, no extra frame - the colour alone shows the state)
+WS.MUTED = { 0.66, 0.6, 0.5 }
+WS.GOLD = GOLD
+local WHITE = "Interface\\Buttons\\WHITE8X8"
+
+-- Tints the gold parts of a drawn icon. White textures + SetVertexColor: recolouring with a second
+-- SetColorTexture did not show in the client (filter funnel stayed one colour, Felix 04.12.2026).
+function WS.Tint(parts, color)
+	for _, t in ipairs(parts) do t:SetVertexColor(color[1], color[2], color[3], 1) end
+end
 local CIRCLE = "Interface\\AddOns\\BetterGroupFinder\\Media\\Circle"
 
-local function disc(parent, w, h, color, sub, x)
+local function disc(parent, w, h, color, sub)
 	local t = parent:CreateTexture(nil, "ARTWORK", nil, sub)
 	t:SetTexture(CIRCLE)
 	t:SetVertexColor(color[1], color[2], color[3], 1)
 	t:SetSize(w, h)
-	t:SetPoint("CENTER", x or 0, 0)
+	t:SetPoint("CENTER", 0, 0)
 	return t
 end
 
-local function line(parent, w, h, y, sub)
-	local t = parent:CreateTexture(nil, "ARTWORK", nil, sub)
-	t:SetColorTexture(GOLD[1], GOLD[2], GOLD[3], 1)
+-- Solid bar from a white texture, coloured with SetVertexColor (see WS.Tint).
+function WS.Bar(parent, w, h, x, y, sub)
+	local t = parent:CreateTexture(nil, "ARTWORK", nil, sub or 5)
+	t:SetTexture(WHITE)
+	t:SetVertexColor(GOLD[1], GOLD[2], GOLD[3], 1)
 	t:SetSize(w, h)
-	t:SetPoint("CENTER", 0, y)
+	t:SetPoint("CENTER", x, y)
 	return t
 end
 
 -- Globe drawn from the circle texture: ring, meridian ellipse, equator and two latitudes.
+-- Returns the coloured parts (the dark discs stay dark).
 local function drawGlobe(icon)
-	disc(icon, 14, 14, GOLD, 0)
+	local parts = {}
+	parts[#parts + 1] = disc(icon, 14, 14, GOLD, 0)
 	disc(icon, 12, 12, DARK, 1)
-	disc(icon, 6, 12, GOLD, 2)
+	parts[#parts + 1] = disc(icon, 6, 12, GOLD, 2)
 	disc(icon, 4, 10, DARK, 3)
-	line(icon, 1, 12, 0, 4)
-	line(icon, 12, 1, 0, 4)
-	line(icon, 9, 1, 3, 4)
-	line(icon, 9, 1, -3, 4)
+	parts[#parts + 1] = WS.Bar(icon, 1, 12, 0, 0, 4)
+	parts[#parts + 1] = WS.Bar(icon, 12, 1, 0, 0, 4)
+	parts[#parts + 1] = WS.Bar(icon, 9, 1, 0, 3, 4)
+	parts[#parts + 1] = WS.Bar(icon, 9, 1, 0, -3, 4)
+	return parts
 end
 
 function WS.CreateButton(parent, size, up, down)
@@ -262,16 +278,6 @@ function WS.CreateButton(parent, size, up, down)
 	b:SetNormalTexture(up)
 	b:SetPushedTexture(down)
 	b:SetHighlightTexture("Interface\\Buttons\\UI-Common-MouseHilight", "ADD")
-	b.up, b.down = up, down
-
-	-- glow while the list comes from an all-languages search
-	b.Glow = b:CreateTexture(nil, "OVERLAY")
-	b.Glow:SetTexture("Interface\\Buttons\\UI-ActionButton-Border")
-	b.Glow:SetBlendMode("ADD")
-	b.Glow:SetVertexColor(GOLD[1], GOLD[2], GOLD[3], 1)
-	b.Glow:SetSize(size * 1.3, size * 1.3)   -- the texture's button area is ~56 % of it
-	b.Glow:SetPoint("CENTER")
-	b.Glow:Hide()
 
 	b.Icon = CreateFrame("Frame", nil, b)
 	b.Icon:SetSize(14, 14)
@@ -279,7 +285,7 @@ function WS.CreateButton(parent, size, up, down)
 	-- 14 px and slightly toned down: Blizzard's 16 px refresh arrow has transparent padding and shading,
 	-- a full 16 px bright globe made the button look bigger than Refresh (Felix, 04.12.2026)
 	b.Icon:SetAlpha(0.9)
-	drawGlobe(b.Icon)
+	b.Parts = drawGlobe(b.Icon)
 
 	b:SetScript("OnMouseDown", function(self) self.Icon:SetPoint("CENTER", -1, -1) end)
 	b:SetScript("OnMouseUp", function() WS.UpdateButton() end)
@@ -288,6 +294,8 @@ function WS.CreateButton(parent, size, up, down)
 		WS.Start()
 	end)
 	b:SetScript("OnEnter", function(self)
+		self.hover = true
+		WS.UpdateButton()
 		GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
 		GameTooltip:SetText(L.WORLD_BUTTON_TT, 1, 1, 1)
 		local names = {}
@@ -303,16 +311,23 @@ function WS.CreateButton(parent, size, up, down)
 		end
 		GameTooltip:Show()
 	end)
-	b:SetScript("OnLeave", function() GameTooltip:Hide() end)
+	b:SetScript("OnLeave", function(self)
+		self.hover = false
+		WS.UpdateButton()
+		GameTooltip:Hide()
+	end)
 	WS.button = b
+	WS.UpdateButton()
 	return b
 end
 
 function WS.UpdateButton()
 	local b = WS.button
 	if not b then return end
-	b.Glow:SetShown(WS.active)
-	b:SetNormalTexture(WS.active and b.down or b.up)
+	-- gold while the list comes from an all-languages search (or on hover), else muted like the gear
+	local color = (WS.active or b.hover) and GOLD or WS.MUTED
+	b.tint = color
+	WS.Tint(b.Parts, color)
 	b.Icon:ClearAllPoints()
-	if WS.active then b.Icon:SetPoint("CENTER", -1, -1) else b.Icon:SetPoint("CENTER", 0, 0) end
+	b.Icon:SetPoint("CENTER", 0, 0)
 end

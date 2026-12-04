@@ -17,7 +17,6 @@ ns.UI = UI
 local LIST_TOP = -112          -- Blizzard's list top offset in LFGBrowseFrame
 local LIST_BOTTOM = 62         -- 1.0.2: list and scroll bar end above the frame line over the footer buttons (button top at 16 + 28 = 44)
 local FILTER_TOP = -84
-local GOLD = { 1, 0.82, 0 }
 
 local base = {}               -- original height of LFGParentFrame
 local pendingLayout = false
@@ -197,13 +196,6 @@ end
 -- Header buttons: globe in Refresh's square frame, filter as a frameless icon like Blizzard's gear
 -------------------------------------------------------------------------------
 
-local function bar(parent, width, height, x, y)
-	local t = parent:CreateTexture(nil, "ARTWORK", nil, 5)
-	t:SetColorTexture(GOLD[1], GOLD[2], GOLD[3], 1)
-	t:SetSize(width, height)
-	t:SetPoint("CENTER", x, y)
-	return t
-end
 
 --[[
 1.1.0 (Felix, 04.12.2026): only ~41 px are free right of Refresh. Three square buttons did not fit
@@ -217,7 +209,6 @@ local GLOBE_SIZE = 32           -- Blizzard's Refresh: <Size x="32" y="32"/>
 local GLOBE_OFFSET = -6         -- globe frame relative to Refresh's right edge
 local FILTER_SIZE = 16          -- click area of the frameless funnel
 local FILTER_GAP = -3           -- filter frame relative to the globe's right edge (Felix: 1-2 px further left)
-local FILTER_CLOSED = { 0.66, 0.6, 0.5 }   -- closed bar: muted beige like Blizzard's gear icon
 local UP = "Interface\\Buttons\\UI-SquareButton-Up"
 local DOWN = "Interface\\Buttons\\UI-SquareButton-Down"
 
@@ -239,7 +230,8 @@ local function createHeaderButtons()
 	b.Icon:SetPoint("CENTER")
 	b.Icon:SetScale(1.2)
 	-- three lines getting shorter (funnel)
-	b.Bars = { bar(b.Icon, 11, 2, 0, 3), bar(b.Icon, 7, 2, 0, 0), bar(b.Icon, 3, 2, 0, -3) }
+	local Bar = ns.WorldSearch.Bar
+	b.Bars = { Bar(b.Icon, 11, 2, 0, 3), Bar(b.Icon, 7, 2, 0, 0), Bar(b.Icon, 3, 2, 0, -3) }
 	b:SetScript("OnMouseDown", function(self) self.Icon:SetPoint("CENTER", -1, -1) end)
 	b:SetScript("OnMouseUp", function() UI.UpdateFilterButton() end)
 	b:SetScript("OnClick", function()
@@ -270,9 +262,9 @@ function UI.UpdateFilterButton()
 	if not b then return end
 	local open = ns.db.filterOpen and ns.FilterBar.frame and ns.FilterBar.frame:IsShown() or false
 	b.pressed = open
-	local color = (open or b.hover) and GOLD or FILTER_CLOSED
+	local color = (open or b.hover) and ns.WorldSearch.GOLD or ns.WorldSearch.MUTED
 	b.tint = color
-	for _, t in ipairs(b.Bars) do t:SetColorTexture(color[1], color[2], color[3], 1) end
+	ns.WorldSearch.Tint(b.Bars, color)
 	b.Icon:ClearAllPoints()
 	b.Icon:SetPoint("CENTER", 0, 0)
 end

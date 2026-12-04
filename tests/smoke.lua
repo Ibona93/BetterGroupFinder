@@ -1216,6 +1216,12 @@ do
 	check("... own listing's activity always included", #WS.CategoryActivities(2) == 4)
 	C_LFGList.GetActiveEntryInfo = function() return nil end
 
+	check("globe muted like the gear while inactive, no glow texture", globe.tint == WS.MUTED and globe.Glow == nil)
+	globe.__scripts.OnEnter(globe)
+	check("... gold on hover", globe.tint == WS.GOLD)
+	globe.__scripts.OnLeave(globe)
+	check("... muted again after hover", globe.tint == WS.MUTED)
+
 	ns.Print = function() end
 	categoryValue = 0
 	ok, err = pcall(globe.__scripts.OnClick, globe)
@@ -1229,7 +1235,7 @@ do
 		and s[2] == 0 and s[3] == 0 and type(s[4]) == "table" and s[4].deDE and s[4].frFR and s[4].ruRU
 		and s[5] == false and s[6] == nil and #s[7] == 3, err)
 	check("... Blizzard's frame is not touched (searching stays false)", browse.searching == false)
-	check("... globe glows, BGF shows 'searching'", WS.active and WS.searching and globe.Glow.__shown
+	check("... globe turns gold, BGF shows 'searching'", WS.active and WS.searching and globe.tint == WS.GOLD
 		and ns.List.hint == ns.L.WORLD_SEARCHING)
 	ok = pcall(globe.__scripts.OnClick, globe)
 	check("second click while searching does not search again", ok and #searches == 1)
@@ -1242,7 +1248,7 @@ do
 
 	browse.ActivityDropdown.selectedValues = { 12 }
 	ns.UI.Refresh()
-	check("other activity chosen in Blizzard's dropdown: globe goes out", not WS.active and not globe.Glow.__shown)
+	check("other activity chosen in Blizzard's dropdown: globe goes out", not WS.active and globe.tint == WS.MUTED)
 	pcall(globe.__scripts.OnClick, globe)
 	local sel = searches[#searches][7]
 	check("selected activities are passed as a copy", #sel == 1 and sel[1] == 12 and sel ~= browse.ActivityDropdown.selectedValues)

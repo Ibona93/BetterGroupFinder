@@ -62,7 +62,7 @@ Offline tests can't replace the game. Before testing, enter `/console taintLog 1
 | 27 | Open the Group Finder (Browse), look at the header | globe button sits right of Refresh, BGF's filter button right of the globe; both fit inside the window, Blizzard's gear icon is not covered |
 | 28 | Hover the globe | tooltip "Search in all languages", the languages (yours first), the hint about Refresh |
 | 29 | `/console taintLog 1`, `/reload`, choose Dungeons, click the globe, then open/close the window, change category, click Refresh, `/reload` again | no BugSack error, no "blocked action" message, `Logs/taint.log` has no entry for BetterGroupFinder |
-| 30 | Dungeons, nothing chosen in the activity dropdown, click the globe | BGF shows "Searching in all languages..." briefly, then the list; groups in other languages appear (compare with Refresh); the globe glows |
+| 30 | Dungeons, nothing chosen in the activity dropdown, click the globe | BGF shows "Searching in all languages..." briefly, then the list; groups in other languages appear (compare with Refresh); the globe icon turns gold (beige before, gold on hover) |
 | 31 | After 30: click Blizzard's Refresh | globe goes out, list shows only your language again, Refresh button works normally (greys out while searching) |
 | 32 | Click the globe, then pick a single dungeon in the activity dropdown | Blizzard searches again, globe goes out; clicking the globe now searches only that dungeon in all languages |
 | 33 | Click the globe with no category chosen | chat message "Choose a category at the top left first", nothing else happens |
