@@ -159,8 +159,12 @@ function DRAW.templates(p, s)
 	fs(menu, "GameFontHighlight", TEXT, 26, -56, ns.GetTemplateName(lang, "join_friendly"))
 	fs(menu, "GameFontHighlight", TEXT, 26, -76, ns.GetTemplateName(lang, "join_short"))
 	fs(menu, "GameFontDisableSmall", GREY, 10, -102, "...")
-	-- whisper preview
-	local preview = fs(p, "GameFontHighlightSmall", { 1, 0.5, 1 }, 18, -150, s.preview)
+	-- whisper preview built from the real "short" template (1.1.0: the hand-written text had drifted
+	-- from the template, e.g. "für Die Todesminen"), filled with the example values of the page
+	local template = ns.GetTemplate(lang, "join_short") or ""
+	local text = template:gsub("{(%w+)}", function(key) return s.fill[key] or "" end)
+	p.PreviewText = text
+	local preview = fs(p, "GameFontHighlightSmall", { 1, 0.5, 1 }, 18, -150, text)
 	preview:SetWidth(BOX_W - 36)
 end
 

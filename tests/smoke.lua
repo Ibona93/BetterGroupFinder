@@ -374,6 +374,10 @@ do
 	check("tour: 'What's new?' opens this version's news page", ok and not tourWin.__shown
 		and _G.BGFWhatsNew and _G.BGFWhatsNew.__shown and _G.BGFWhatsNew.version == ns.VERSION, err)
 	_G.BGFWhatsNew:Hide()
+	local tpl = ns.Tour.pictures[6]
+	check("tour page 6: whisper preview is the real short template, filled (no 'Die Todesminen')", tpl and tpl.PreviewText
+		and not tpl.PreviewText:find("{", 1, true) and not tpl.PreviewText:find("Die Todesminen", 1, true)
+		and tpl.PreviewText:find("22", 1, true) ~= nil, tpl and tpl.PreviewText)
 	local world = ns.Tour.pictures[5]
 	check("tour page 5 (1.1.0): globe beige for your language, gold for all languages", world and world.Own and world.All
 		and world.Own.color == ns.WorldSearch.MUTED and world.All.color == ns.WorldSearch.GOLD
