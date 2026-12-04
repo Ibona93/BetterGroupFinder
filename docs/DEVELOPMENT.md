@@ -52,7 +52,7 @@ Offline tests can't replace the game. Before testing, enter `/console taintLog 1
 | 17 | Click through the tour (Next/Back, ✕, Escape) | six pictures, chips look like in the filter bar, texts not cut off, counter and dots follow the page |
 | 18 | Last tour page: "What's new?", "Open options", Discord field | news page 1.0.0 opens; options main page opens; link can be copied. In combat "Open options" only prints a hint |
 | 19 | Options main page → "Restart tour" | tour opens on page 1 above the settings window |
-| 20 | `/bgf check` after a game patch | prints client build, interface number and only the spell IDs the client does not know |
+| 20 | `/bgf check` after a game patch | prints client build, interface number and only the spell IDs the client does not know; since 1.1.0 also "unknown instance: map … \"…\"" for Group Finder instances without English/German template names (Alcaz is known) |
 | 21 | Solo, dungeons: untick every role in Blizzard's Group Finder, BGF role chips on automatic | orange hint "No role chosen in the Group Finder: BGF counts you as damage" next to the chips or in its own line, text not cut off; "Damage" chip lit |
 | 22 | Then click "Healer" (as a class that can heal) | only "Healer" is on, "Damage" switches off by itself; hint gone; groups with a free healer slot stay ("healer slot free"), none sorted out as "damage not wanted"; rating line in the bar shows "Healer"; template {role} says healer |
 | 23 | Switch off all three role chips | groups stay; hint "No role chosen: roles are not filtered" |
@@ -64,7 +64,7 @@ Offline tests can't replace the game. Before testing, enter `/console taintLog 1
 | 29 | `/console taintLog 1`, `/reload`, choose Dungeons, click the globe, then open/close the window, change category, click Refresh, `/reload` again | no BugSack error, no "blocked action" message, `Logs/taint.log` has no entry for BetterGroupFinder |
 | 30 | Dungeons, nothing chosen in the activity dropdown, click the globe | BGF shows "Searching in all languages..." briefly, then the list; groups in other languages appear (compare with Refresh); the globe icon turns gold (beige before, gold on hover) |
 | 31 | After 30: click Blizzard's Refresh | globe goes out, list shows only your language again, Refresh button works normally (greys out while searching) |
-| 32 | Click the globe, then pick a single dungeon in the activity dropdown | Blizzard searches again, globe goes out; clicking the globe now searches only that dungeon in all languages |
+| 32 | Click the globe, then tick a single dungeon in the activity dropdown | Blizzard does not search: list and gold globe stay. Then tick a whole activity group or change the category: globe beige at once (not seconds later). Clicking the globe with one dungeon ticked searches only that dungeon in all languages |
 | 33 | Click the globe with no category chosen | chat message "Choose a category at the top left first", nothing else happens |
 | 34 | Same as 30 with "Show all level ranges" (Blizzard's gear) on and off | with it off only level-appropriate dungeons appear, with it on all of them, same as Refresh does |
 | 35 | Category "Quests & zones" and "Raids", click the globe | search works like in dungeons |

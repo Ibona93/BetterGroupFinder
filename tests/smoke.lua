@@ -1131,8 +1131,17 @@ do
 	local missing, total = ns.CheckSpells(false)
 	check("/bgf check finds exactly the unknown spell IDs", #missing == 2 and missing[1].id == 2878
 		and missing[2].id == 24858 and total >= 50, #missing .. "/" .. tostring(total))
+	-- 1.1.0: instances without template names (Alcaz is found by its German name)
+	ACT[15] = { fullName = "Gefängnis von Alcaz", shortName = "", categoryID = 2, maxNumPlayers = 5, mapID = 7777 }
+	C_LFGList.GetAvailableCategories = function() return { 2 } end
+	ACT[16] = { fullName = "Neuer Dungeon", shortName = "", categoryID = 2, maxNumPlayers = 5, mapID = 8888 }
+	C_LFGList.GetAvailableActivities = function() return { 11, 12, 13, 15, 16 } end
+	local unknown = ns.CheckInstances(false)
+	check("/bgf check lists only instances without names (new one, not Alcaz or known names)", #unknown == 1 and unknown[1].mapID == 8888,
+		#unknown)
 	ok, err = pcall(SlashCmdList.BETTERGROUPFINDER, "check")
 	check("/bgf check prints without errors", ok, err)
+	C_LFGList.GetAvailableCategories, C_LFGList.GetAvailableActivities, ACT[15], ACT[16] = nil, nil, nil, nil
 	_G.C_Spell, _G.GetBuildInfo = oldSpell, oldBuild
 end
 do
@@ -1248,13 +1257,24 @@ do
 
 	browse.ActivityDropdown.selectedValues = { 12 }
 	ns.UI.Refresh()
-	check("other activity chosen in Blizzard's dropdown: globe goes out", not WS.active and globe.tint == WS.MUTED)
+	check("single activity ticked (Blizzard does not search): globe stays gold, list unchanged", WS.active and globe.tint == WS.GOLD)
+	browse.searching = true
+	globe.__scripts.OnUpdate(globe, 0.25)
+	check("Blizzard starts a search: globe beige at once (poll)", not WS.active and globe.tint == WS.MUTED)
+	browse.searching = false
 	pcall(globe.__scripts.OnClick, globe)
 	local sel = searches[#searches][7]
 	check("selected activities are passed as a copy", #sel == 1 and sel[1] == 12 and sel ~= browse.ActivityDropdown.selectedValues)
+	fire("LFG_LIST_SEARCH_RESULTS_RECEIVED")
+	check("own results: globe stays gold", WS.active)
+	fire("LFG_LIST_SEARCH_RESULTS_RECEIVED")
+	check("further results (a Blizzard search, e.g. while the window was closed): globe beige", not WS.active)
 	browse.ActivityDropdown.selectedValues = {}
-	ns.UI.Refresh()
-	check("... back to 'all activities': goes out again", not WS.active)
+	pcall(globe.__scripts.OnClick, globe)
+	fire("LFG_LIST_SEARCH_RESULTS_RECEIVED")
+	globe.__scripts.OnUpdate(globe, 0.25)
+	check("poll without a Blizzard search: stays gold", WS.active)
+	WS.Reset()
 
 	pcall(globe.__scripts.OnClick, globe)
 	fire("LFG_LIST_SEARCH_RESULTS_RECEIVED")

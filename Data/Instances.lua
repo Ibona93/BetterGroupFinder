@@ -35,6 +35,10 @@ ns.INSTANCE_NAMES = {
 	[509]  = { enUS = "Ruins of Ahn'Qiraj",       deDE = "Ruinen von Ahn'Qiraj" },
 	[531]  = { enUS = "Temple of Ahn'Qiraj",      deDE = "Tempel von Ahn'Qiraj" },
 	[533]  = { enUS = "Naxxramas",                deDE = "Naxxramas" },
+	-- New in WoW Forever. Map IDs not known yet: found by the German name inside the activity
+	-- name (German clients); "/bgf check" lists instances that are still missing here.
+	-- English names as Blizzard writes them (Alcaz: "Alcaz Prison", not "Alcaz Island Prison").
+	alcaz  = { enUS = "Alcaz Prison",             deDE = "Gefängnis von Alcaz" },   -- 1.1.0, German name from Felix' client
 }
 
 -- Other German spellings (Classic names) that point to the same instance.

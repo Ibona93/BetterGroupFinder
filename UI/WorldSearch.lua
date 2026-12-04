@@ -23,7 +23,7 @@ ns.WorldSearch = WS
 
 WS.searching = false   -- our search is running (Blizzard's frame does not know about it)
 WS.active = false      -- the list comes from an all-languages search (globe gold)
-local signature        -- category + activities of the last all-languages search
+local searchCategory   -- category of the last all-languages search
 local searchToken = 0  -- guards the timeout against an older search
 
 local SEARCH_TIMEOUT = 10
@@ -124,13 +124,6 @@ local function selectedActivities()
 	return list
 end
 
-local function makeSignature(category, selected)
-	local ids = {}
-	for i, id in ipairs(selected) do ids[i] = tostring(id) end
-	table.sort(ids)
-	return category .. ":" .. table.concat(ids, ",")
-end
-
 -- Category, activities and language table for a search, or nil plus a reason.
 function WS.BuildSearch()
 	local category = currentCategory()
@@ -145,7 +138,6 @@ function WS.BuildSearch()
 		activities = activities,
 		languages = langs,
 		filter = WS.LanguageFilter(langs),
-		signature = makeSignature(category, selected),
 	}
 end
 
@@ -157,12 +149,20 @@ function WS.Reset()
 	searchToken = searchToken + 1
 	WS.searching = false
 	WS.active = false
-	signature = nil
+	searchCategory = nil
 	WS.UpdateButton()
 end
 
--- Called from UI.Refresh: a Blizzard search (Refresh, dropdowns, own listing) or another
--- category/activity selection ends the all-languages state.
+--[[
+The globe stays gold as long as the list comes from the all-languages search. Ticking a single
+activity in Blizzard's dropdown does NOT search (Blizzard only searches on category change, a whole
+activity group, the dropdown's reset X, Refresh), so the list and the globe stay as they are
+(Felix 04.12.2026: the globe went beige 5-10 s later, on the next server update, although the
+list had not changed). Any new Blizzard search turns it beige at once:
+  * WS.Poll (OnUpdate of the globe, only while it is gold and shown): Blizzard's frame is searching
+  * WS.OnSearchFinished: results arrive that are not ours (search started while the window was closed)
+  * Refresh button hook, category check here
+]]
 function WS.CheckState()
 	if not (WS.active or WS.searching) then return end
 	local f = LFGBrowseFrame
@@ -170,15 +170,33 @@ function WS.CheckState()
 		WS.Reset()
 		return
 	end
-	if signature and makeSignature(currentCategory(), selectedActivities()) ~= signature then
+	if searchCategory and currentCategory() ~= searchCategory then
 		WS.Reset()
 	end
 end
 
+local POLL_INTERVAL = 0.2
+local pollElapsed = 0
+function WS.Poll(elapsed)
+	if not WS.active or WS.searching then pollElapsed = 0 return end
+	pollElapsed = pollElapsed + (elapsed or 0)
+	if pollElapsed < POLL_INTERVAL then return end
+	pollElapsed = 0
+	local f = LFGBrowseFrame
+	if f and f.searching then
+		WS.Reset()
+		ns.RequestRefresh()
+	end
+end
+
+-- LFG_LIST_SEARCH_RESULTS_RECEIVED / LFG_LIST_SEARCH_FAILED
 function WS.OnSearchFinished()
-	if not WS.searching then return end
-	WS.searching = false
-	WS.UpdateButton()
+	if WS.searching then
+		WS.searching = false
+		WS.UpdateButton()
+	elseif WS.active then
+		WS.Reset()   -- results of a Blizzard search
+	end
 end
 
 -- Only from the button's OnClick (hardware event).
@@ -202,7 +220,7 @@ function WS.Start()
 	local token = searchToken
 	WS.searching = true
 	WS.active = true
-	signature = search.signature
+	searchCategory = search.category
 	WS.UpdateButton()
 	ns.RequestRefresh()
 	-- safety net: no result event (server did not answer) -> leave the "searching" state
@@ -289,6 +307,7 @@ function WS.CreateButton(parent, size, up, down)
 
 	b:SetScript("OnMouseDown", function(self) self.Icon:SetPoint("CENTER", -1, -1) end)
 	b:SetScript("OnMouseUp", function() WS.UpdateButton() end)
+	b:SetScript("OnUpdate", function(_, elapsed) WS.Poll(elapsed) end)
 	b:SetScript("OnClick", function()
 		if PlaySound and SOUNDKIT then PlaySound(SOUNDKIT.IG_MAINMENU_OPTION_CHECKBOX_ON) end
 		WS.Start()

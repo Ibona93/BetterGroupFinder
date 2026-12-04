@@ -297,6 +297,43 @@ function ns.CheckSpells(verbose)
 	return missing, total
 end
 
+-- 1.1.0: Group Finder activities with an instance (map ID) BGF has no English/German name for
+-- ({instance} in templates of the other language keeps the client name there).
+function ns.CheckInstances(verbose)
+	local missing, seen = {}, {}
+	local api = C_LFGList
+	if not (api and api.GetAvailableCategories and api.GetAvailableActivities and api.GetActivityInfoTable) then
+		return missing
+	end
+	local okCats, cats = pcall(api.GetAvailableCategories)
+	for _, cat in ipairs(okCats and type(cats) == "table" and cats or {}) do
+		local okActs, acts = pcall(api.GetAvailableActivities, cat)
+		for _, id in ipairs(okActs and type(acts) == "table" and acts or {}) do
+			local info = api.GetActivityInfoTable(id)
+			local mapID = info and info.mapID or 0
+			local name = info and (info.fullName or "") or ""
+			if mapID > 0 and not seen[mapID] then
+				seen[mapID] = true
+				local known = ns.INSTANCE_NAMES[mapID] ~= nil
+				if not known and ns.clientLocale == "deDE" then
+					for _, n in pairs(ns.INSTANCE_NAMES) do
+						if n.deDE ~= "" and name:find(n.deDE, 1, true) then known = true break end
+					end
+				end
+				if not known then missing[#missing + 1] = { mapID = mapID, name = name, maxPlayers = info.maxNumPlayers } end
+			end
+		end
+	end
+	table.sort(missing, function(a, b) return a.mapID < b.mapID end)
+	if verbose then
+		for _, m in ipairs(missing) do
+			ns.Print(("  unknown instance: map %d \"%s\" (%s players)"):format(m.mapID, m.name, tostring(m.maxPlayers or "?")))
+		end
+		ns.Print(("check: %d instances without template names"):format(#missing))
+	end
+	return missing
+end
+
 SLASH_BETTERGROUPFINDER1 = "/bgf"
 SlashCmdList.BETTERGROUPFINDER = function(msg)
 	msg = (msg or ""):lower():gsub("^%s+", ""):gsub("%s+$", "")
@@ -318,6 +355,7 @@ SlashCmdList.BETTERGROUPFINDER = function(msg)
 		end
 	elseif msg == "check" then
 		ns.CheckSpells(true)
+		ns.CheckInstances(true)
 	elseif msg == "help" or msg == "?" then
 		ns.Print(L.SLASH_HELP)
 	else
