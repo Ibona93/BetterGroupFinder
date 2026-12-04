@@ -194,7 +194,7 @@ local function createFooter()
 end
 
 -------------------------------------------------------------------------------
--- Header buttons: same square frame as Refresh, plain drawn icons
+-- Header buttons: globe in Refresh's square frame, filter as a frameless icon like Blizzard's gear
 -------------------------------------------------------------------------------
 
 local function bar(parent, width, height, x, y)
@@ -205,36 +205,47 @@ local function bar(parent, width, height, x, y)
 	return t
 end
 
--- 1.1.0: only ~41 px are free right of Refresh (Felix' screenshot 04.12.2026: with 24 px buttons
--- and a 6 px gap the filter button stuck out of the window). Both BGF buttons are 22 px (Felix: "go 1")
--- and overlap the ~3 px transparent padding of the square texture, so the visible gaps are even
--- (about 4 px each) and both buttons end 38 px right of Refresh.
-local BUTTON_SIZE = 22
-local WORLD_OFFSET = -4         -- globe frame relative to Refresh's right edge
-local WORLD_GAP = -2            -- filter frame relative to the globe's right edge
+--[[
+1.1.0 (Felix, 04.12.2026): only ~41 px are free right of Refresh. Three square buttons did not fit
+nicely (24 px: filter button out of the window; 22 px: too cramped). Now:
+  * globe = same size and texture as Blizzard's Refresh (32 px, 16 px icon), its frame overlapping
+    the ~4.5 px transparent padding of both textures, so about 3 px are visible between them
+  * filter = frameless gold funnel (like the gear above it), dimmed while the bar is closed,
+    full gold with a soft glow while it is open
+]]
+local GLOBE_SIZE = 32           -- Blizzard's Refresh: <Size x="32" y="32"/>
+local GLOBE_OFFSET = -6         -- globe frame relative to Refresh's right edge
+local FILTER_SIZE = 16          -- click area of the frameless funnel
+local FILTER_GAP = -1           -- filter frame relative to the globe's right edge
+local FILTER_DIM = 0.8          -- closed bar: like Blizzard's gear icon
 local UP = "Interface\\Buttons\\UI-SquareButton-Up"
 local DOWN = "Interface\\Buttons\\UI-SquareButton-Down"
 
 local function createHeaderButtons()
 	local L = ns.L
-	-- 1.1.0: globe right of Refresh, BGF's filter button one place further right
-	local globe = ns.WorldSearch.CreateButton(LFGBrowseFrame, BUTTON_SIZE, UP, DOWN)
+	local globe = ns.WorldSearch.CreateButton(LFGBrowseFrame, GLOBE_SIZE, UP, DOWN)
 	if LFGBrowseFrame.RefreshButton then
-		globe:SetPoint("LEFT", LFGBrowseFrame.RefreshButton, "RIGHT", WORLD_OFFSET, 0)
+		globe:SetPoint("LEFT", LFGBrowseFrame.RefreshButton, "RIGHT", GLOBE_OFFSET, 0)
 	else
 		globe:SetPoint("TOPRIGHT", -60, -40)
 	end
 	UI.worldButton = globe
 
 	local b = CreateFrame("Button", nil, LFGBrowseFrame)
-	b:SetSize(BUTTON_SIZE, BUTTON_SIZE)
-	b:SetPoint("LEFT", globe, "RIGHT", WORLD_GAP, 0)
-	b:SetNormalTexture(UP)
-	b:SetPushedTexture(DOWN)
-	b:SetHighlightTexture("Interface\\Buttons\\UI-Common-MouseHilight", "ADD")
+	b:SetSize(FILTER_SIZE, FILTER_SIZE)
+	b:SetPoint("LEFT", globe, "RIGHT", FILTER_GAP, 0)
+	-- soft glow behind the funnel while the filter bar is open
+	b.Glow = b:CreateTexture(nil, "BACKGROUND")
+	b.Glow:SetTexture("Interface\\Minimap\\UI-Minimap-ZoomButton-Highlight")
+	b.Glow:SetBlendMode("ADD")
+	b.Glow:SetVertexColor(GOLD[1], GOLD[2], GOLD[3], 0.9)
+	b.Glow:SetSize(26, 26)
+	b.Glow:SetPoint("CENTER")
+	b.Glow:Hide()
 	b.Icon = CreateFrame("Frame", nil, b)
 	b.Icon:SetSize(14, 14)
 	b.Icon:SetPoint("CENTER")
+	b.Icon:SetScale(1.2)
 	-- three lines getting shorter (funnel)
 	bar(b.Icon, 11, 2, 0, 3)
 	bar(b.Icon, 7, 2, 0, 0)
@@ -248,25 +259,31 @@ local function createHeaderButtons()
 		UI.ApplyLayout()
 	end)
 	b:SetScript("OnEnter", function(self)
+		self.hover = true
+		UI.UpdateFilterButton()
 		GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
 		GameTooltip:SetText(L.FILTER_BUTTON_TT, 1, 1, 1)
 		GameTooltip:AddLine(L.FILTER_BUTTON_TT2, nil, nil, nil, true)
 		GameTooltip:Show()
 	end)
-	b:SetScript("OnLeave", function() GameTooltip:Hide() end)
+	b:SetScript("OnLeave", function(self)
+		self.hover = false
+		UI.UpdateFilterButton()
+		GameTooltip:Hide()
+	end)
 	UI.filterButton = b
 end
 
--- Open filter bar: the button stays visibly pressed in.
+-- Open filter bar: the funnel is full gold and glows; closed: dimmed (bright on hover).
 function UI.UpdateFilterButton()
 	local b = UI.filterButton
 	if not b then return end
 	local open = ns.db.filterOpen and ns.FilterBar.frame and ns.FilterBar.frame:IsShown() or false
 	b.pressed = open
-	b:SetNormalTexture(open and DOWN or UP)
+	b.Glow:SetShown(open)
 	b.Icon:ClearAllPoints()
-	if open then b.Icon:SetPoint("CENTER", -1, -1) else b.Icon:SetPoint("CENTER", 0, 0) end
-	b.Icon:SetAlpha(open and 0.85 or 1)
+	b.Icon:SetPoint("CENTER", 0, 0)
+	b.Icon:SetAlpha((open or b.hover) and 1 or FILTER_DIM)
 end
 
 -------------------------------------------------------------------------------

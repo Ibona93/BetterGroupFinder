@@ -269,14 +269,14 @@ function WS.CreateButton(parent, size, up, down)
 	b.Glow:SetTexture("Interface\\Buttons\\UI-ActionButton-Border")
 	b.Glow:SetBlendMode("ADD")
 	b.Glow:SetVertexColor(GOLD[1], GOLD[2], GOLD[3], 1)
-	b.Glow:SetSize(size * 1.8, size * 1.8)
+	b.Glow:SetSize(size * 1.3, size * 1.3)   -- the texture's button area is ~56 % of it
 	b.Glow:SetPoint("CENTER")
 	b.Glow:Hide()
 
 	b.Icon = CreateFrame("Frame", nil, b)
 	b.Icon:SetSize(14, 14)
 	b.Icon:SetPoint("CENTER")
-	b.Icon:SetScale(size < 24 and 0.93 or 1)   -- 22 px button: globe 13 px
+	b.Icon:SetScale(size / 28)   -- 32 px like Refresh: globe 16 px like its arrow
 	drawGlobe(b.Icon)
 
 	b:SetScript("OnMouseDown", function(self) self.Icon:SetPoint("CENTER", -1, -1) end)

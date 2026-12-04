@@ -1177,6 +1177,19 @@ do
 	check("globe right of Refresh, filter button right of the globe, both within 41 px of Refresh (fits the window)",
 		globeRel == browse.RefreshButton and rel == globe and rightEdge <= 41, tostring(rightEdge))
 
+	check("globe has Refresh's size (32 px)", globe.__size.w == 32 and globe.__size.h == 32)
+	local fb = ns.UI.filterButton
+	local wasOpen = ns.db.filterOpen
+	if wasOpen then pcall(fb.__scripts.OnClick) end
+	check("filter funnel without frame: dimmed, no glow while the bar is closed",
+		fb.Glow and not fb.Glow.__shown and fb.Icon.__alpha == 0.8 and not rawget(fb, "__normal"))
+	fb.__scripts.OnEnter(fb)
+	check("... bright on hover", fb.Icon.__alpha == 1)
+	fb.__scripts.OnLeave(fb)
+	pcall(fb.__scripts.OnClick)
+	check("... full gold with glow while the bar is open", fb.Glow.__shown and fb.Icon.__alpha == 1)
+	if not wasOpen then pcall(fb.__scripts.OnClick) end
+
 	local searches, timers = {}, {}
 	local origSearch, origTimer, origLangs = C_LFGList.Search, _G.C_Timer, C_LFGList.GetAvailableLanguageSearchFilter
 	local origAvail, origCVar = C_LFGList.GetAvailableActivities, _G.C_CVar
