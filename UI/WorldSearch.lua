@@ -276,7 +276,9 @@ function WS.CreateButton(parent, size, up, down)
 	b.Icon = CreateFrame("Frame", nil, b)
 	b.Icon:SetSize(14, 14)
 	b.Icon:SetPoint("CENTER")
-	b.Icon:SetScale(size / 28)   -- 32 px like Refresh: globe 16 px like its arrow
+	-- 14 px and slightly toned down: Blizzard's 16 px refresh arrow has transparent padding and shading,
+	-- a full 16 px bright globe made the button look bigger than Refresh (Felix, 04.12.2026)
+	b.Icon:SetAlpha(0.9)
 	drawGlobe(b.Icon)
 
 	b:SetScript("OnMouseDown", function(self) self.Icon:SetPoint("CENTER", -1, -1) end)

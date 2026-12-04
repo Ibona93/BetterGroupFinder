@@ -216,7 +216,7 @@ nicely (24 px: filter button out of the window; 22 px: too cramped). Now:
 local GLOBE_SIZE = 32           -- Blizzard's Refresh: <Size x="32" y="32"/>
 local GLOBE_OFFSET = -6         -- globe frame relative to Refresh's right edge
 local FILTER_SIZE = 16          -- click area of the frameless funnel
-local FILTER_GAP = -1           -- filter frame relative to the globe's right edge
+local FILTER_GAP = -3           -- filter frame relative to the globe's right edge (Felix: 1-2 px further left)
 local FILTER_DIM = 0.8          -- closed bar: like Blizzard's gear icon
 local UP = "Interface\\Buttons\\UI-SquareButton-Up"
 local DOWN = "Interface\\Buttons\\UI-SquareButton-Down"
