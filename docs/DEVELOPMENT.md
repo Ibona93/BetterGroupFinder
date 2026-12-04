@@ -49,7 +49,7 @@ Offline tests can't replace the game. Before testing, enter `/console taintLog 1
 | 14 | `/bgf debug`, hover listings | raw data appears; check whether `spec` is filled and which `mapID` the Forever instances have |
 | 15 | Options main page, scroll to the bottom | ends with the commands; no Discord field any more (removed in 1.1.0) |
 | 16 | Update from 0.10.2 to 1.0.0, log in | intro tour on page 1 instead of "What's new"; after /reload nothing appears again |
-| 17 | Click through the tour (Next/Back, ✕, Escape) | six pictures, chips look like in the filter bar, texts not cut off, counter and dots follow the page |
+| 17 | Click through the tour (Next/Back, ✕, Escape) | seven pictures (page 5 since 1.1.0: header with Refresh, globe and funnel, globe beige and gold), chips look like in the filter bar, texts not cut off, counter and dots follow the page |
 | 18 | Last tour page: "What's new?", "Open options", picture | news page opens; options main page opens; the picture shows the options pages, "Restart tour" and the CurseForge feedback line (no Discord since 1.1.0). In combat "Open options" only prints a hint |
 | 19 | Options main page → "Restart tour" | tour opens on page 1 above the settings window |
 | 20 | `/bgf check` after a game patch | prints client build, interface number and only the spell IDs the client does not know; since 1.1.0 also "unknown instance: map … \"…\"" for Group Finder instances without English/German template names (Alcaz is known) |

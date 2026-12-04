@@ -49,7 +49,7 @@ If the game marks the addon as "out of date", the interface number changed with 
 | Tooltip | Blizzard's tooltip (members, voice chat, activity) plus the BGF reasoning below it: green = advantage, red = penalty, grey = gap, orange = reason for sorting out. |
 | Templates button | In the footer between "Send message" and "Group invite". Opens the template menu; clicking a template **sends it right away**. |
 | Right-click on a listing | Own context menu: send message, invite (if possible), templates…, plus "Report…" as a note: Blizzard does not allow addons to report (`C_ReportSystem.SendReport`), so reporting works in Blizzard's list after `/bgf off`. |
-| Intro tour | Since 1.0.0: new players get a short tour (6 pages) at their first login instead of "What's new": points, chips, Shift tooltip, filter bar, templates and options. Every existing user sees it once with 1.0.0. Restart it under Options › "Restart tour". |
+| Intro tour | Since 1.0.0: new players get a short tour (7 pages since 1.1.0) at their first login instead of "What's new": points, chips, Shift tooltip, filter bar, all-languages globe, templates and options. Every existing user sees it once with 1.0.0. Restart it under Options › "Restart tour". |
 | What's new | After an update, a short "What's new in BGF" window appears once at login. Can be switched off; the options main page shows the same content. |
 | Languages | Interface in all WoW client languages (10 translations). Templates: your game language plus English. |
 
@@ -232,6 +232,7 @@ For Lua errors, please include a screenshot or the text from BugSack. Tests, fil
 - New globe button "Search in all languages" next to Refresh, same size as Refresh; the filter button is now a frameless funnel that turns gold while the filter bar is open. The globe: one click searches the chosen category in every language your client offers (e.g. English, German, French, Spanish, Russian, Portuguese), not only in your game language. The globe turns gold while the list shows groups in all languages and turns beige again as soon as Blizzard searches (Refresh, another category, a whole activity group); ticking a single activity does not search, so the list and the globe stay. The tooltip lists the languages.
 - Templates: {instance} now also knows the new Forever dungeons (Hall of Thanes, Excavation Site: Wetlands, Dalaran, The Drowned City, Krol'dok Stronghold, Alcaz Prison, Blackmaw Hold, Shaper's Terrace) and the battlegrounds, so English templates on a German client no longer say e.g. "Gefängnis von Alcaz". `/bgf check` now also lists Group Finder instances BGF has no names for.
 - The Discord server is closed: the link is gone from the options, the intro tour (its last page now shows the options) and the "What's new" pages. Feedback: comments on CurseForge or GitHub Issues.
+- Intro tour: new page "Search in all languages" (now 7 pages); the filter bar page and the welcome page point to the funnel next to the globe.
 
 **1.0.2**
 - Fix: the bottom end of the list's scroll bar (with the down arrow) reached into the "Group Invite" button. BGF's list now ends 22 px higher, above the line over the buttons. Blizzard's own list (`/bgf off`) has the same overlap; BGF leaves Blizzard's window untouched.

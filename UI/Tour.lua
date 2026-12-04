@@ -1,8 +1,8 @@
 local _, ns = ...
 
 --[[
-Introduction tour (1.0.0): a small window with six pages (points, chips, tooltip, filter bar,
-templates, options). Shown once at login instead of "What's new" when
+Introduction tour (1.0.0): a small window with seven pages (points, chips, tooltip, filter bar,
+all-languages globe (1.1.0), templates, options). Shown once at login instead of "What's new" when
 BetterGroupFinderDB.tourSeen is missing: new installs, and with 1.0.0 every existing user once.
 Restart from the options main page.
 
@@ -76,7 +76,7 @@ local function fakeButton(parent, x, y, w, label, primary)
 end
 
 -------------------------------------------------------------------------------
--- The six pictures (each one built once, on first use)
+-- The seven pictures (each one built once, on first use)
 -------------------------------------------------------------------------------
 
 local SCORE_GREEN, SCORE_YELLOW = { 0.12, 1, 0.12 }, { 1, 0.82, 0 }
@@ -162,6 +162,62 @@ function DRAW.templates(p, s)
 	-- whisper preview
 	local preview = fs(p, "GameFontHighlightSmall", { 1, 0.5, 1 }, 18, -150, s.preview)
 	preview:SetWidth(BOX_W - 36)
+end
+
+-- 1.1.0: the header as in the Group Finder (Refresh, globe, funnel), then the globe beige
+-- (your language) and gold (all languages). Same textures and drawn icons as the real buttons.
+local SQUARE_UP = "Interface\\Buttons\\UI-SquareButton-Up"
+local function squareButton(parent, x, y)
+	local b = CreateFrame("Frame", nil, parent)
+	b:SetSize(32, 32)
+	b:SetPoint("TOPLEFT", x, y)
+	local t = b:CreateTexture(nil, "BACKGROUND")
+	t:SetTexture(SQUARE_UP)
+	t:SetAllPoints()
+	return b
+end
+
+local function globeButton(parent, x, y, color)
+	local b = squareButton(parent, x, y)
+	local icon = CreateFrame("Frame", nil, b)
+	icon:SetSize(14, 14)
+	icon:SetPoint("CENTER")
+	icon:SetAlpha(0.9)
+	ns.WorldSearch.Tint(ns.WorldSearch.DrawGlobe(icon), color)
+	b.color = color
+	return b
+end
+
+function DRAW.world(p, s)
+	local WS = ns.WorldSearch
+	-- header strip, drawn 1.5x so the small buttons are easy to see
+	local strip = box(p, 16, -12, 220, 70, { 0.13, 0.11, 0.07 }, { 0.31, 0.25, 0.16 })
+	local holder = CreateFrame("Frame", nil, strip)
+	holder:SetSize(140, 40)
+	holder:SetPoint("TOPLEFT", 8, -4)
+	holder:SetScale(1.5)
+	local refresh = squareButton(holder, 4, -4)
+	local arrow = refresh:CreateTexture(nil, "ARTWORK")
+	arrow:SetTexture("Interface\\Buttons\\UI-RefreshButton")
+	arrow:SetSize(16, 16)
+	arrow:SetPoint("CENTER", -1, 0)
+	globeButton(holder, 30, -4, WS.MUTED)
+	local funnel = CreateFrame("Frame", nil, holder)
+	funnel:SetSize(14, 14)
+	funnel:SetPoint("TOPLEFT", 64, -13)
+	funnel:SetScale(1.2)
+	WS.Tint({ WS.Bar(funnel, 11, 2, 0, 3), WS.Bar(funnel, 7, 2, 0, 0), WS.Bar(funnel, 3, 2, 0, -3) }, WS.MUTED)
+	-- the two states
+	p.Own = globeButton(p, 270, -14, WS.MUTED)
+	fs(p, "GameFontHighlight", TEXT, 310, -22, s.own)
+	p.All = globeButton(p, 270, -60, WS.GOLD)
+	fs(p, "GameFontNormal", GOLD, 310, -68, s.all)
+	local langs = {}
+	for _, lang in ipairs(WS.Languages()) do langs[#langs + 1] = ns.LANGUAGE_NAMES[lang] or lang end
+	if #langs > 0 then
+		local l = fs(p, "GameFontDisableSmall", GREY, 310, -88, table.concat(langs, ", "))
+		l:SetWidth(BOX_W - 330)
+	end
 end
 
 -- 1.1.0: options overview instead of the Discord field (server closed, Felix 04.12.2026)

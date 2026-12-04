@@ -275,8 +275,8 @@ function WS.Bar(parent, w, h, x, y, sub)
 end
 
 -- Globe drawn from the circle texture: ring, meridian ellipse, equator and two latitudes.
--- Returns the coloured parts (the dark discs stay dark).
-local function drawGlobe(icon)
+-- Returns the coloured parts (the dark discs stay dark). Also used by the tour picture.
+function WS.DrawGlobe(icon)
 	local parts = {}
 	parts[#parts + 1] = disc(icon, 14, 14, GOLD, 0)
 	disc(icon, 12, 12, DARK, 1)
@@ -303,7 +303,7 @@ function WS.CreateButton(parent, size, up, down)
 	-- 14 px and slightly toned down: Blizzard's 16 px refresh arrow has transparent padding and shading,
 	-- a full 16 px bright globe made the button look bigger than Refresh (Felix, 04.12.2026)
 	b.Icon:SetAlpha(0.9)
-	b.Parts = drawGlobe(b.Icon)
+	b.Parts = WS.DrawGlobe(b.Icon)
 
 	b:SetScript("OnMouseDown", function(self) self.Icon:SetPoint("CENTER", -1, -1) end)
 	b:SetScript("OnMouseUp", function() WS.UpdateButton() end)

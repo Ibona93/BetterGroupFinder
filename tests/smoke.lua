@@ -344,7 +344,7 @@ do
 		local f = ns.Tour.Go(i)
 		if not (f and f.page == i and f.Counter.__text == (i .. " / " .. #ns.TourPages())) then pagesOK = false end
 	end
-	check("tour: all 6 pages draw their pictures without errors", pagesOK and #ns.TourPages() == 6
+	check("tour: all 7 pages draw their pictures without errors", pagesOK and #ns.TourPages() == 7
 		and #ns.debugLog == before, ns.debugLog[#ns.debugLog])
 	local de = ns.Locales and ns.TOUR.deDE
 	local same = #ns.TOUR.deDE == #ns.TOUR.enUS
@@ -374,6 +374,10 @@ do
 	check("tour: 'What's new?' opens this version's news page", ok and not tourWin.__shown
 		and _G.BGFWhatsNew and _G.BGFWhatsNew.__shown and _G.BGFWhatsNew.version == ns.VERSION, err)
 	_G.BGFWhatsNew:Hide()
+	local world = ns.Tour.pictures[5]
+	check("tour page 5 (1.1.0): globe beige for your language, gold for all languages", world and world.Own and world.All
+		and world.Own.color == ns.WorldSearch.MUTED and world.All.color == ns.WorldSearch.GOLD
+		and ns.TourPages()[5].ill == "world" and ns.TOUR.enUS[5].ill == "world" and ns.TOUR.deDE[5].ill == "world")
 	local last = ns.Tour.pictures[#ns.TourPages()]
 	check("tour: last page shows the options overview (1.1.0: no Discord field any more)", last and last.Restart
 		and last.Feedback and last.Edit == nil)
