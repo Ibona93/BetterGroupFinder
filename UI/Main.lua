@@ -205,12 +205,13 @@ local function bar(parent, width, height, x, y)
 	return t
 end
 
-local BUTTON_SIZE = 24          -- fits between Refresh and Blizzard's gear icon
--- 1.1.0: the square button texture has ~3 px transparent padding per side. Only ~41 px are free
--- right of Refresh (Felix' screenshot 04.12.2026: with 24 + 6 px the filter button stuck out of the
--- window), so the frames overlap their padding: small visible gaps, both buttons end 40 px right of Refresh.
+-- 1.1.0: only ~41 px are free right of Refresh (Felix' screenshot 04.12.2026: with 24 px buttons
+-- and a 6 px gap the filter button stuck out of the window). Both BGF buttons are 22 px (Felix: "go 1")
+-- and overlap the ~3 px transparent padding of the square texture, so the visible gaps are even
+-- (about 4 px each) and both buttons end 38 px right of Refresh.
+local BUTTON_SIZE = 22
 local WORLD_OFFSET = -4         -- globe frame relative to Refresh's right edge
-local WORLD_GAP = -4            -- filter frame relative to the globe's right edge
+local WORLD_GAP = -2            -- filter frame relative to the globe's right edge
 local UP = "Interface\\Buttons\\UI-SquareButton-Up"
 local DOWN = "Interface\\Buttons\\UI-SquareButton-Down"
 

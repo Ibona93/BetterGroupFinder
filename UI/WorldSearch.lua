@@ -276,6 +276,7 @@ function WS.CreateButton(parent, size, up, down)
 	b.Icon = CreateFrame("Frame", nil, b)
 	b.Icon:SetSize(14, 14)
 	b.Icon:SetPoint("CENTER")
+	b.Icon:SetScale(size < 24 and 0.93 or 1)   -- 22 px button: globe 13 px
 	drawGlobe(b.Icon)
 
 	b:SetScript("OnMouseDown", function(self) self.Icon:SetPoint("CENTER", -1, -1) end)
